@@ -1,6 +1,5 @@
 import pandas as pd
 
-
 def validate_data(df, required_columns):
     df = df.copy()
 

@@ -68,14 +68,32 @@ def add_advanced_features(target_df, history_df):
                 store_history.index < date
             ]
 
-            result.loc[idx, "SalesLag7"] = past.get(
-                date - pd.Timedelta(days=7), np.nan
+            # Calculate fallback for missing lag values
+            weekday_average = past[
+                past.index.dayofweek == date.dayofweek
+            ].mean()
+
+            fallback = (
+                weekday_average
+                if pd.notna(weekday_average)
+                else past.mean()
             )
 
-            result.loc[idx, "SalesLag14"] = past.get(
-                date - pd.Timedelta(days=14), np.nan
-            )
+            # Calculate sales lag features
+            for lag in [7, 14]:
 
+                lag_value = past.get(
+                    date - pd.Timedelta(days=lag),
+                    np.nan
+                )
+
+                result.loc[idx, f"SalesLag{lag}"] = (
+                    lag_value
+                    if pd.notna(lag_value)
+                    else fallback
+                )
+
+            # Calculate rolling averages
             mean7 = past[
                 past.index >= date - pd.Timedelta(days=7)
             ].mean()
@@ -87,12 +105,79 @@ def add_advanced_features(target_df, history_df):
             result.loc[idx, "RollingMean7"] = mean7
             result.loc[idx, "RollingMean30"] = mean30
 
+            # Calculate recent sales trend
             if pd.notna(mean30) and mean30 > 0:
                 result.loc[idx, "RecentSalesTrend"] = (
                     mean7 / mean30
                 )
 
     return result
+
+
+def forecast_future_sales(store_id, days=7):
+
+    if not isinstance(days, int) or not 1 <= days <= 30:
+        raise ValueError(
+            "Forecast period must be between 1 and 30 days."
+        )
+
+    history = joblib.load(
+        models_dir / "historical_sales_2026.pkl"
+    )
+
+    history["Date"] = pd.to_datetime(history["Date"])
+
+    if store_id not in history["Store"].unique():
+        raise ValueError("Unknown store ID.")
+
+    history = history[
+        history["Store"] == store_id
+    ].copy()
+
+    last_date = history["Date"].max()
+
+    forecast_dates = pd.date_range(
+        start=last_date + pd.Timedelta(days=1),
+        periods=days,
+        freq="D"
+    )
+
+    forecast_results = []
+
+    for date in forecast_dates:
+
+        target = pd.DataFrame({
+            "Store": [store_id],
+            "Date": [date]
+        })
+
+        target = add_calendar_features(target)
+        target = add_historical_features(target, history)
+        target = add_store_features(target)
+        target = add_advanced_features(target, history)
+
+        prediction = float(
+            predict_sales_2026(target)[0]
+        )
+
+        forecast_results.append({
+            "Store": store_id,
+            "Date": date,
+            "PredictedSales": round(prediction, 2)
+        })
+
+        new_history = pd.DataFrame({
+            "Store": [store_id],
+            "Date": [date],
+            "Sales": [prediction]
+        })
+
+        history = pd.concat(
+            [history, new_history],
+            ignore_index=True
+        )
+
+    return pd.DataFrame(forecast_results)
 
 
 
