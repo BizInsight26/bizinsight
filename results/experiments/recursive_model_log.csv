@@ -1,0 +1,721 @@
+Store,ForecastOrigin,Model,TrainingSamples,ForecastDays,ExecutionSeconds,Status
+STR-1006,2026-02-18,Rolling Average,228,30,0.0585,Completed
+STR-1006,2026-02-18,Seasonal Naive,228,30,0.0536,Completed
+STR-1006,2026-02-18,Random Forest - Full,228,30,0.483,Completed
+STR-1006,2026-02-25,Rolling Average,228,30,0.0556,Completed
+STR-1006,2026-02-25,Seasonal Naive,228,30,0.0563,Completed
+STR-1006,2026-02-25,Random Forest - Full,228,30,0.4612,Completed
+STR-1006,2026-03-04,Rolling Average,228,30,0.0536,Completed
+STR-1006,2026-03-04,Seasonal Naive,228,30,0.0525,Completed
+STR-1006,2026-03-04,Random Forest - Full,228,30,0.4583,Completed
+STR-1006,2026-03-11,Rolling Average,228,30,0.0559,Completed
+STR-1006,2026-03-11,Seasonal Naive,228,30,0.0527,Completed
+STR-1006,2026-03-11,Random Forest - Full,228,30,0.4678,Completed
+STR-1006,2026-03-18,Rolling Average,228,30,0.0527,Completed
+STR-1006,2026-03-18,Seasonal Naive,228,30,0.0528,Completed
+STR-1006,2026-03-18,Random Forest - Full,228,30,0.4773,Completed
+STR-1006,2026-03-25,Rolling Average,228,30,0.0534,Completed
+STR-1006,2026-03-25,Seasonal Naive,228,30,0.0531,Completed
+STR-1006,2026-03-25,Random Forest - Full,228,30,0.4647,Completed
+STR-1010,2026-02-18,Rolling Average,229,30,0.0543,Completed
+STR-1010,2026-02-18,Seasonal Naive,229,30,0.0539,Completed
+STR-1010,2026-02-18,Random Forest - Full,229,30,0.6211,Completed
+STR-1010,2026-02-25,Rolling Average,229,30,0.0553,Completed
+STR-1010,2026-02-25,Seasonal Naive,229,30,0.0523,Completed
+STR-1010,2026-02-25,Random Forest - Full,229,30,0.4721,Completed
+STR-1010,2026-03-04,Rolling Average,229,30,0.0544,Completed
+STR-1010,2026-03-04,Seasonal Naive,229,30,0.058,Completed
+STR-1010,2026-03-04,Random Forest - Full,229,30,0.4851,Completed
+STR-1010,2026-03-11,Rolling Average,229,30,0.0558,Completed
+STR-1010,2026-03-11,Seasonal Naive,229,30,0.0543,Completed
+STR-1010,2026-03-11,Random Forest - Full,229,30,0.4654,Completed
+STR-1010,2026-03-18,Rolling Average,229,30,0.0572,Completed
+STR-1010,2026-03-18,Seasonal Naive,229,30,0.0562,Completed
+STR-1010,2026-03-18,Random Forest - Full,229,30,0.4587,Completed
+STR-1010,2026-03-25,Rolling Average,229,30,0.0951,Completed
+STR-1010,2026-03-25,Seasonal Naive,229,30,0.099,Completed
+STR-1010,2026-03-25,Random Forest - Full,229,30,0.4727,Completed
+STR-1026,2026-02-18,Rolling Average,228,30,0.0543,Completed
+STR-1026,2026-02-18,Seasonal Naive,228,30,0.0539,Completed
+STR-1026,2026-02-18,Random Forest - Full,228,30,0.5119,Completed
+STR-1026,2026-02-25,Rolling Average,228,30,0.0828,Completed
+STR-1026,2026-02-25,Seasonal Naive,228,30,0.2681,Completed
+STR-1026,2026-02-25,Random Forest - Full,228,30,0.5259,Completed
+STR-1026,2026-03-04,Rolling Average,228,30,0.0643,Completed
+STR-1026,2026-03-04,Seasonal Naive,228,30,0.0921,Completed
+STR-1026,2026-03-04,Random Forest - Full,228,30,0.5382,Completed
+STR-1026,2026-03-11,Rolling Average,228,30,0.0633,Completed
+STR-1026,2026-03-11,Seasonal Naive,228,30,0.0773,Completed
+STR-1026,2026-03-11,Random Forest - Full,228,30,0.5009,Completed
+STR-1026,2026-03-18,Rolling Average,228,30,0.0554,Completed
+STR-1026,2026-03-18,Seasonal Naive,228,30,0.0523,Completed
+STR-1026,2026-03-18,Random Forest - Full,228,30,0.4694,Completed
+STR-1026,2026-03-25,Rolling Average,228,30,0.0575,Completed
+STR-1026,2026-03-25,Seasonal Naive,228,30,0.0637,Completed
+STR-1026,2026-03-25,Random Forest - Full,228,30,0.5003,Completed
+STR-1038,2026-02-18,Rolling Average,225,30,0.0877,Completed
+STR-1038,2026-02-18,Seasonal Naive,225,30,0.0573,Completed
+STR-1038,2026-02-18,Random Forest - Full,225,30,0.4785,Completed
+STR-1038,2026-02-25,Rolling Average,225,30,0.069,Completed
+STR-1038,2026-02-25,Seasonal Naive,225,30,0.0589,Completed
+STR-1038,2026-02-25,Random Forest - Full,225,30,0.5318,Completed
+STR-1038,2026-03-04,Rolling Average,225,30,0.072,Completed
+STR-1038,2026-03-04,Seasonal Naive,225,30,0.0571,Completed
+STR-1038,2026-03-04,Random Forest - Full,225,30,0.5159,Completed
+STR-1038,2026-03-11,Rolling Average,225,30,0.0941,Completed
+STR-1038,2026-03-11,Seasonal Naive,225,30,0.1203,Completed
+STR-1038,2026-03-11,Random Forest - Full,225,30,1.1475,Completed
+STR-1038,2026-03-18,Rolling Average,225,30,0.1464,Completed
+STR-1038,2026-03-18,Seasonal Naive,225,30,0.0631,Completed
+STR-1038,2026-03-18,Random Forest - Full,225,30,0.4761,Completed
+STR-1038,2026-03-25,Rolling Average,225,30,0.0583,Completed
+STR-1038,2026-03-25,Seasonal Naive,225,30,0.0585,Completed
+STR-1038,2026-03-25,Random Forest - Full,225,30,0.4704,Completed
+STR-1044,2026-02-18,Rolling Average,227,30,0.0533,Completed
+STR-1044,2026-02-18,Seasonal Naive,227,30,0.0539,Completed
+STR-1044,2026-02-18,Random Forest - Full,227,30,0.5305,Completed
+STR-1044,2026-02-25,Rolling Average,227,30,0.0539,Completed
+STR-1044,2026-02-25,Seasonal Naive,227,30,0.0535,Completed
+STR-1044,2026-02-25,Random Forest - Full,227,30,0.487,Completed
+STR-1044,2026-03-04,Rolling Average,227,30,0.0601,Completed
+STR-1044,2026-03-04,Seasonal Naive,227,30,0.0693,Completed
+STR-1044,2026-03-04,Random Forest - Full,227,30,0.4809,Completed
+STR-1044,2026-03-11,Rolling Average,227,30,0.0551,Completed
+STR-1044,2026-03-11,Seasonal Naive,227,30,0.0555,Completed
+STR-1044,2026-03-11,Random Forest - Full,227,30,0.483,Completed
+STR-1044,2026-03-18,Rolling Average,227,30,0.0547,Completed
+STR-1044,2026-03-18,Seasonal Naive,227,30,0.0523,Completed
+STR-1044,2026-03-18,Random Forest - Full,227,30,0.4504,Completed
+STR-1044,2026-03-25,Rolling Average,227,30,0.0537,Completed
+STR-1044,2026-03-25,Seasonal Naive,227,30,0.0524,Completed
+STR-1044,2026-03-25,Random Forest - Full,227,30,0.4774,Completed
+STR-1074,2026-02-18,Rolling Average,229,30,0.0535,Completed
+STR-1074,2026-02-18,Seasonal Naive,229,30,0.0529,Completed
+STR-1074,2026-02-18,Random Forest - Full,229,30,0.5703,Completed
+STR-1074,2026-02-25,Rolling Average,229,30,0.0674,Completed
+STR-1074,2026-02-25,Seasonal Naive,229,30,0.0553,Completed
+STR-1074,2026-02-25,Random Forest - Full,229,30,0.4651,Completed
+STR-1074,2026-03-04,Rolling Average,229,30,0.0535,Completed
+STR-1074,2026-03-04,Seasonal Naive,229,30,0.0528,Completed
+STR-1074,2026-03-04,Random Forest - Full,229,30,0.4724,Completed
+STR-1074,2026-03-11,Rolling Average,229,30,0.0559,Completed
+STR-1074,2026-03-11,Seasonal Naive,229,30,0.0535,Completed
+STR-1074,2026-03-11,Random Forest - Full,229,30,0.465,Completed
+STR-1074,2026-03-18,Rolling Average,229,30,0.0531,Completed
+STR-1074,2026-03-18,Seasonal Naive,229,30,0.054,Completed
+STR-1074,2026-03-18,Random Forest - Full,229,30,0.4436,Completed
+STR-1074,2026-03-25,Rolling Average,229,30,0.0537,Completed
+STR-1074,2026-03-25,Seasonal Naive,229,30,0.054,Completed
+STR-1074,2026-03-25,Random Forest - Full,229,30,0.4592,Completed
+STR-1075,2026-02-18,Rolling Average,228,30,0.0543,Completed
+STR-1075,2026-02-18,Seasonal Naive,228,30,0.052,Completed
+STR-1075,2026-02-18,Random Forest - Full,228,30,0.4489,Completed
+STR-1075,2026-02-25,Rolling Average,228,30,0.0536,Completed
+STR-1075,2026-02-25,Seasonal Naive,228,30,0.0526,Completed
+STR-1075,2026-02-25,Random Forest - Full,228,30,0.4528,Completed
+STR-1075,2026-03-04,Rolling Average,228,30,0.0535,Completed
+STR-1075,2026-03-04,Seasonal Naive,228,30,0.0537,Completed
+STR-1075,2026-03-04,Random Forest - Full,228,30,0.4519,Completed
+STR-1075,2026-03-11,Rolling Average,228,30,0.0533,Completed
+STR-1075,2026-03-11,Seasonal Naive,228,30,0.0522,Completed
+STR-1075,2026-03-11,Random Forest - Full,228,30,0.4506,Completed
+STR-1075,2026-03-18,Rolling Average,228,30,0.0531,Completed
+STR-1075,2026-03-18,Seasonal Naive,228,30,0.0522,Completed
+STR-1075,2026-03-18,Random Forest - Full,228,30,0.491,Completed
+STR-1075,2026-03-25,Rolling Average,228,30,0.0551,Completed
+STR-1075,2026-03-25,Seasonal Naive,228,30,0.0528,Completed
+STR-1075,2026-03-25,Random Forest - Full,228,30,0.4482,Completed
+STR-1080,2026-02-18,Rolling Average,227,30,0.0541,Completed
+STR-1080,2026-02-18,Seasonal Naive,227,30,0.0538,Completed
+STR-1080,2026-02-18,Random Forest - Full,227,30,0.4518,Completed
+STR-1080,2026-02-25,Rolling Average,227,30,0.0548,Completed
+STR-1080,2026-02-25,Seasonal Naive,227,30,0.0537,Completed
+STR-1080,2026-02-25,Random Forest - Full,227,30,0.4605,Completed
+STR-1080,2026-03-04,Rolling Average,227,30,0.0547,Completed
+STR-1080,2026-03-04,Seasonal Naive,227,30,0.0541,Completed
+STR-1080,2026-03-04,Random Forest - Full,227,30,0.4471,Completed
+STR-1080,2026-03-11,Rolling Average,227,30,0.0538,Completed
+STR-1080,2026-03-11,Seasonal Naive,227,30,0.0532,Completed
+STR-1080,2026-03-11,Random Forest - Full,227,30,0.4946,Completed
+STR-1080,2026-03-18,Rolling Average,227,30,0.0639,Completed
+STR-1080,2026-03-18,Seasonal Naive,227,30,0.0572,Completed
+STR-1080,2026-03-18,Random Forest - Full,227,30,0.4889,Completed
+STR-1080,2026-03-25,Rolling Average,227,30,0.0622,Completed
+STR-1080,2026-03-25,Seasonal Naive,227,30,0.0592,Completed
+STR-1080,2026-03-25,Random Forest - Full,227,30,0.5998,Completed
+STR-1082,2026-02-18,Rolling Average,224,30,0.0647,Completed
+STR-1082,2026-02-18,Seasonal Naive,224,30,0.2026,Completed
+STR-1082,2026-02-18,Random Forest - Full,224,30,0.5216,Completed
+STR-1082,2026-02-25,Rolling Average,224,30,0.0558,Completed
+STR-1082,2026-02-25,Seasonal Naive,224,30,0.0556,Completed
+STR-1082,2026-02-25,Random Forest - Full,224,30,0.5494,Completed
+STR-1082,2026-03-04,Rolling Average,224,30,0.0538,Completed
+STR-1082,2026-03-04,Seasonal Naive,224,30,0.0524,Completed
+STR-1082,2026-03-04,Random Forest - Full,224,30,0.5011,Completed
+STR-1082,2026-03-11,Rolling Average,224,30,0.056,Completed
+STR-1082,2026-03-11,Seasonal Naive,224,30,0.0611,Completed
+STR-1082,2026-03-11,Random Forest - Full,224,30,0.45,Completed
+STR-1082,2026-03-18,Rolling Average,224,30,0.0542,Completed
+STR-1082,2026-03-18,Seasonal Naive,224,30,0.0532,Completed
+STR-1082,2026-03-18,Random Forest - Full,224,30,0.4797,Completed
+STR-1082,2026-03-25,Rolling Average,224,30,0.0845,Completed
+STR-1082,2026-03-25,Seasonal Naive,224,30,0.0583,Completed
+STR-1082,2026-03-25,Random Forest - Full,224,30,0.4824,Completed
+STR-1085,2026-02-18,Rolling Average,225,30,0.0681,Completed
+STR-1085,2026-02-18,Seasonal Naive,225,30,0.0529,Completed
+STR-1085,2026-02-18,Random Forest - Full,225,30,0.459,Completed
+STR-1085,2026-02-25,Rolling Average,225,30,0.0527,Completed
+STR-1085,2026-02-25,Seasonal Naive,225,30,0.0518,Completed
+STR-1085,2026-02-25,Random Forest - Full,225,30,0.4637,Completed
+STR-1085,2026-03-04,Rolling Average,225,30,0.0547,Completed
+STR-1085,2026-03-04,Seasonal Naive,225,30,0.0537,Completed
+STR-1085,2026-03-04,Random Forest - Full,225,30,0.4465,Completed
+STR-1085,2026-03-11,Rolling Average,225,30,0.0523,Completed
+STR-1085,2026-03-11,Seasonal Naive,225,30,0.0537,Completed
+STR-1085,2026-03-11,Random Forest - Full,225,30,0.4546,Completed
+STR-1085,2026-03-18,Rolling Average,225,30,0.0546,Completed
+STR-1085,2026-03-18,Seasonal Naive,225,30,0.0543,Completed
+STR-1085,2026-03-18,Random Forest - Full,225,30,0.5724,Completed
+STR-1085,2026-03-25,Rolling Average,225,30,0.0585,Completed
+STR-1085,2026-03-25,Seasonal Naive,225,30,0.0566,Completed
+STR-1085,2026-03-25,Random Forest - Full,225,30,0.4604,Completed
+STR-1094,2026-02-18,Rolling Average,230,30,0.0551,Completed
+STR-1094,2026-02-18,Seasonal Naive,230,30,0.0533,Completed
+STR-1094,2026-02-18,Random Forest - Full,230,30,0.4649,Completed
+STR-1094,2026-02-25,Rolling Average,230,30,0.0537,Completed
+STR-1094,2026-02-25,Seasonal Naive,230,30,0.0523,Completed
+STR-1094,2026-02-25,Random Forest - Full,230,30,0.4471,Completed
+STR-1094,2026-03-04,Rolling Average,230,30,0.0531,Completed
+STR-1094,2026-03-04,Seasonal Naive,230,30,0.0539,Completed
+STR-1094,2026-03-04,Random Forest - Full,230,30,0.4553,Completed
+STR-1094,2026-03-11,Rolling Average,230,30,0.0535,Completed
+STR-1094,2026-03-11,Seasonal Naive,230,30,0.0528,Completed
+STR-1094,2026-03-11,Random Forest - Full,230,30,0.4891,Completed
+STR-1094,2026-03-18,Rolling Average,230,30,0.053,Completed
+STR-1094,2026-03-18,Seasonal Naive,230,30,0.0528,Completed
+STR-1094,2026-03-18,Random Forest - Full,230,30,0.506,Completed
+STR-1094,2026-03-25,Rolling Average,230,30,0.0546,Completed
+STR-1094,2026-03-25,Seasonal Naive,230,30,0.0532,Completed
+STR-1094,2026-03-25,Random Forest - Full,230,30,0.469,Completed
+STR-1105,2026-02-18,Rolling Average,216,30,0.0538,Completed
+STR-1105,2026-02-18,Seasonal Naive,216,30,0.0533,Completed
+STR-1105,2026-02-18,Random Forest - Full,216,30,0.4561,Completed
+STR-1105,2026-02-25,Rolling Average,216,30,0.0538,Completed
+STR-1105,2026-02-25,Seasonal Naive,216,30,0.0523,Completed
+STR-1105,2026-02-25,Random Forest - Full,216,30,0.4549,Completed
+STR-1105,2026-03-04,Rolling Average,216,30,0.054,Completed
+STR-1105,2026-03-04,Seasonal Naive,216,30,0.0539,Completed
+STR-1105,2026-03-04,Random Forest - Full,216,30,0.4549,Completed
+STR-1105,2026-03-11,Rolling Average,216,30,0.0543,Completed
+STR-1105,2026-03-11,Seasonal Naive,216,30,0.0531,Completed
+STR-1105,2026-03-11,Random Forest - Full,216,30,0.4526,Completed
+STR-1105,2026-03-18,Rolling Average,216,30,0.0536,Completed
+STR-1105,2026-03-18,Seasonal Naive,216,30,0.0532,Completed
+STR-1105,2026-03-18,Random Forest - Full,216,30,0.4541,Completed
+STR-1105,2026-03-25,Rolling Average,216,30,0.0553,Completed
+STR-1105,2026-03-25,Seasonal Naive,216,30,0.0526,Completed
+STR-1105,2026-03-25,Random Forest - Full,216,30,0.4449,Completed
+STR-1107,2026-02-18,Rolling Average,226,30,0.0539,Completed
+STR-1107,2026-02-18,Seasonal Naive,226,30,0.0524,Completed
+STR-1107,2026-02-18,Random Forest - Full,226,30,0.4676,Completed
+STR-1107,2026-02-25,Rolling Average,226,30,0.0533,Completed
+STR-1107,2026-02-25,Seasonal Naive,226,30,0.0527,Completed
+STR-1107,2026-02-25,Random Forest - Full,226,30,0.4565,Completed
+STR-1107,2026-03-04,Rolling Average,226,30,0.0531,Completed
+STR-1107,2026-03-04,Seasonal Naive,226,30,0.0528,Completed
+STR-1107,2026-03-04,Random Forest - Full,226,30,0.4569,Completed
+STR-1107,2026-03-11,Rolling Average,226,30,0.0531,Completed
+STR-1107,2026-03-11,Seasonal Naive,226,30,0.0526,Completed
+STR-1107,2026-03-11,Random Forest - Full,226,30,0.4956,Completed
+STR-1107,2026-03-18,Rolling Average,226,30,0.0736,Completed
+STR-1107,2026-03-18,Seasonal Naive,226,30,0.0564,Completed
+STR-1107,2026-03-18,Random Forest - Full,226,30,0.448,Completed
+STR-1107,2026-03-25,Rolling Average,226,30,0.0537,Completed
+STR-1107,2026-03-25,Seasonal Naive,226,30,0.0532,Completed
+STR-1107,2026-03-25,Random Forest - Full,226,30,0.4559,Completed
+STR-1109,2026-02-18,Rolling Average,228,30,0.054,Completed
+STR-1109,2026-02-18,Seasonal Naive,228,30,0.0535,Completed
+STR-1109,2026-02-18,Random Forest - Full,228,30,0.4547,Completed
+STR-1109,2026-02-25,Rolling Average,228,30,0.054,Completed
+STR-1109,2026-02-25,Seasonal Naive,228,30,0.0532,Completed
+STR-1109,2026-02-25,Random Forest - Full,228,30,0.456,Completed
+STR-1109,2026-03-04,Rolling Average,228,30,0.0534,Completed
+STR-1109,2026-03-04,Seasonal Naive,228,30,0.0537,Completed
+STR-1109,2026-03-04,Random Forest - Full,228,30,0.4543,Completed
+STR-1109,2026-03-11,Rolling Average,228,30,0.0535,Completed
+STR-1109,2026-03-11,Seasonal Naive,228,30,0.0525,Completed
+STR-1109,2026-03-11,Random Forest - Full,228,30,0.4674,Completed
+STR-1109,2026-03-18,Rolling Average,228,30,0.0588,Completed
+STR-1109,2026-03-18,Seasonal Naive,228,30,0.0533,Completed
+STR-1109,2026-03-18,Random Forest - Full,228,30,0.4632,Completed
+STR-1109,2026-03-25,Rolling Average,228,30,0.0532,Completed
+STR-1109,2026-03-25,Seasonal Naive,228,30,0.0525,Completed
+STR-1109,2026-03-25,Random Forest - Full,228,30,0.4445,Completed
+STR-1114,2026-02-18,Rolling Average,226,30,0.0539,Completed
+STR-1114,2026-02-18,Seasonal Naive,226,30,0.0525,Completed
+STR-1114,2026-02-18,Random Forest - Full,226,30,0.4561,Completed
+STR-1114,2026-02-25,Rolling Average,226,30,0.0535,Completed
+STR-1114,2026-02-25,Seasonal Naive,226,30,0.0532,Completed
+STR-1114,2026-02-25,Random Forest - Full,226,30,0.4841,Completed
+STR-1114,2026-03-04,Rolling Average,226,30,0.063,Completed
+STR-1114,2026-03-04,Seasonal Naive,226,30,0.0624,Completed
+STR-1114,2026-03-04,Random Forest - Full,226,30,0.4711,Completed
+STR-1114,2026-03-11,Rolling Average,226,30,0.0547,Completed
+STR-1114,2026-03-11,Seasonal Naive,226,30,0.0545,Completed
+STR-1114,2026-03-11,Random Forest - Full,226,30,0.4467,Completed
+STR-1114,2026-03-18,Rolling Average,226,30,0.0536,Completed
+STR-1114,2026-03-18,Seasonal Naive,226,30,0.0538,Completed
+STR-1114,2026-03-18,Random Forest - Full,226,30,0.4591,Completed
+STR-1114,2026-03-25,Rolling Average,226,30,0.0536,Completed
+STR-1114,2026-03-25,Seasonal Naive,226,30,0.0533,Completed
+STR-1114,2026-03-25,Random Forest - Full,226,30,0.448,Completed
+STR-1145,2026-02-18,Rolling Average,228,30,0.0537,Completed
+STR-1145,2026-02-18,Seasonal Naive,228,30,0.053,Completed
+STR-1145,2026-02-18,Random Forest - Full,228,30,0.4669,Completed
+STR-1145,2026-02-25,Rolling Average,228,30,0.0532,Completed
+STR-1145,2026-02-25,Seasonal Naive,228,30,0.0535,Completed
+STR-1145,2026-02-25,Random Forest - Full,228,30,0.4605,Completed
+STR-1145,2026-03-04,Rolling Average,228,30,0.0544,Completed
+STR-1145,2026-03-04,Seasonal Naive,228,30,0.0971,Completed
+STR-1145,2026-03-04,Random Forest - Full,228,30,0.4632,Completed
+STR-1145,2026-03-11,Rolling Average,228,30,0.0547,Completed
+STR-1145,2026-03-11,Seasonal Naive,228,30,0.0527,Completed
+STR-1145,2026-03-11,Random Forest - Full,228,30,0.4884,Completed
+STR-1145,2026-03-18,Rolling Average,228,30,0.0659,Completed
+STR-1145,2026-03-18,Seasonal Naive,228,30,0.053,Completed
+STR-1145,2026-03-18,Random Forest - Full,228,30,0.4587,Completed
+STR-1145,2026-03-25,Rolling Average,228,30,0.054,Completed
+STR-1145,2026-03-25,Seasonal Naive,228,30,0.0534,Completed
+STR-1145,2026-03-25,Random Forest - Full,228,30,0.4597,Completed
+STR-1148,2026-02-18,Rolling Average,228,30,0.0544,Completed
+STR-1148,2026-02-18,Seasonal Naive,228,30,0.0535,Completed
+STR-1148,2026-02-18,Random Forest - Full,228,30,0.4655,Completed
+STR-1148,2026-02-25,Rolling Average,228,30,0.0534,Completed
+STR-1148,2026-02-25,Seasonal Naive,228,30,0.0528,Completed
+STR-1148,2026-02-25,Random Forest - Full,228,30,0.516,Completed
+STR-1148,2026-03-04,Rolling Average,228,30,0.0605,Completed
+STR-1148,2026-03-04,Seasonal Naive,228,30,0.0548,Completed
+STR-1148,2026-03-04,Random Forest - Full,228,30,0.4538,Completed
+STR-1148,2026-03-11,Rolling Average,228,30,0.0531,Completed
+STR-1148,2026-03-11,Seasonal Naive,228,30,0.0517,Completed
+STR-1148,2026-03-11,Random Forest - Full,228,30,0.4521,Completed
+STR-1148,2026-03-18,Rolling Average,228,30,0.053,Completed
+STR-1148,2026-03-18,Seasonal Naive,228,30,0.0525,Completed
+STR-1148,2026-03-18,Random Forest - Full,228,30,0.4574,Completed
+STR-1148,2026-03-25,Rolling Average,228,30,0.0548,Completed
+STR-1148,2026-03-25,Seasonal Naive,228,30,0.0537,Completed
+STR-1148,2026-03-25,Random Forest - Full,228,30,0.4563,Completed
+STR-1149,2026-02-18,Rolling Average,224,30,0.0565,Completed
+STR-1149,2026-02-18,Seasonal Naive,224,30,0.0524,Completed
+STR-1149,2026-02-18,Random Forest - Full,224,30,0.4536,Completed
+STR-1149,2026-02-25,Rolling Average,224,30,0.0531,Completed
+STR-1149,2026-02-25,Seasonal Naive,224,30,0.054,Completed
+STR-1149,2026-02-25,Random Forest - Full,224,30,0.4504,Completed
+STR-1149,2026-03-04,Rolling Average,224,30,0.0555,Completed
+STR-1149,2026-03-04,Seasonal Naive,224,30,0.0548,Completed
+STR-1149,2026-03-04,Random Forest - Full,224,30,0.4591,Completed
+STR-1149,2026-03-11,Rolling Average,224,30,0.0537,Completed
+STR-1149,2026-03-11,Seasonal Naive,224,30,0.0535,Completed
+STR-1149,2026-03-11,Random Forest - Full,224,30,0.4423,Completed
+STR-1149,2026-03-18,Rolling Average,224,30,0.0544,Completed
+STR-1149,2026-03-18,Seasonal Naive,224,30,0.0537,Completed
+STR-1149,2026-03-18,Random Forest - Full,224,30,0.4491,Completed
+STR-1149,2026-03-25,Rolling Average,224,30,0.0533,Completed
+STR-1149,2026-03-25,Seasonal Naive,224,30,0.0521,Completed
+STR-1149,2026-03-25,Random Forest - Full,224,30,0.461,Completed
+STR-1157,2026-02-18,Rolling Average,229,30,0.0535,Completed
+STR-1157,2026-02-18,Seasonal Naive,229,30,0.0518,Completed
+STR-1157,2026-02-18,Random Forest - Full,229,30,0.4566,Completed
+STR-1157,2026-02-25,Rolling Average,229,30,0.0521,Completed
+STR-1157,2026-02-25,Seasonal Naive,229,30,0.0536,Completed
+STR-1157,2026-02-25,Random Forest - Full,229,30,0.4482,Completed
+STR-1157,2026-03-04,Rolling Average,229,30,0.0531,Completed
+STR-1157,2026-03-04,Seasonal Naive,229,30,0.0627,Completed
+STR-1157,2026-03-04,Random Forest - Full,229,30,0.4742,Completed
+STR-1157,2026-03-11,Rolling Average,229,30,0.0533,Completed
+STR-1157,2026-03-11,Seasonal Naive,229,30,0.0524,Completed
+STR-1157,2026-03-11,Random Forest - Full,229,30,0.4529,Completed
+STR-1157,2026-03-18,Rolling Average,229,30,0.0523,Completed
+STR-1157,2026-03-18,Seasonal Naive,229,30,0.0525,Completed
+STR-1157,2026-03-18,Random Forest - Full,229,30,0.4617,Completed
+STR-1157,2026-03-25,Rolling Average,229,30,0.053,Completed
+STR-1157,2026-03-25,Seasonal Naive,229,30,0.0531,Completed
+STR-1157,2026-03-25,Random Forest - Full,229,30,0.4497,Completed
+STR-1163,2026-02-18,Rolling Average,225,30,0.0544,Completed
+STR-1163,2026-02-18,Seasonal Naive,225,30,0.0533,Completed
+STR-1163,2026-02-18,Random Forest - Full,225,30,0.4524,Completed
+STR-1163,2026-02-25,Rolling Average,225,30,0.0536,Completed
+STR-1163,2026-02-25,Seasonal Naive,225,30,0.0524,Completed
+STR-1163,2026-02-25,Random Forest - Full,225,30,0.4527,Completed
+STR-1163,2026-03-04,Rolling Average,225,30,0.0533,Completed
+STR-1163,2026-03-04,Seasonal Naive,225,30,0.0546,Completed
+STR-1163,2026-03-04,Random Forest - Full,225,30,0.4636,Completed
+STR-1163,2026-03-11,Rolling Average,225,30,0.0536,Completed
+STR-1163,2026-03-11,Seasonal Naive,225,30,0.0532,Completed
+STR-1163,2026-03-11,Random Forest - Full,225,30,0.4563,Completed
+STR-1163,2026-03-18,Rolling Average,225,30,0.0529,Completed
+STR-1163,2026-03-18,Seasonal Naive,225,30,0.053,Completed
+STR-1163,2026-03-18,Random Forest - Full,225,30,0.4598,Completed
+STR-1163,2026-03-25,Rolling Average,225,30,0.0538,Completed
+STR-1163,2026-03-25,Seasonal Naive,225,30,0.0515,Completed
+STR-1163,2026-03-25,Random Forest - Full,225,30,0.4551,Completed
+STR-1194,2026-02-18,Rolling Average,229,30,0.0528,Completed
+STR-1194,2026-02-18,Seasonal Naive,229,30,0.0514,Completed
+STR-1194,2026-02-18,Random Forest - Full,229,30,0.4553,Completed
+STR-1194,2026-02-25,Rolling Average,229,30,0.053,Completed
+STR-1194,2026-02-25,Seasonal Naive,229,30,0.0516,Completed
+STR-1194,2026-02-25,Random Forest - Full,229,30,0.4464,Completed
+STR-1194,2026-03-04,Rolling Average,229,30,0.0534,Completed
+STR-1194,2026-03-04,Seasonal Naive,229,30,0.0531,Completed
+STR-1194,2026-03-04,Random Forest - Full,229,30,0.4585,Completed
+STR-1194,2026-03-11,Rolling Average,229,30,0.0558,Completed
+STR-1194,2026-03-11,Seasonal Naive,229,30,0.0548,Completed
+STR-1194,2026-03-11,Random Forest - Full,229,30,0.4532,Completed
+STR-1194,2026-03-18,Rolling Average,229,30,0.0542,Completed
+STR-1194,2026-03-18,Seasonal Naive,229,30,0.0531,Completed
+STR-1194,2026-03-18,Random Forest - Full,229,30,0.4458,Completed
+STR-1194,2026-03-25,Rolling Average,229,30,0.0536,Completed
+STR-1194,2026-03-25,Seasonal Naive,229,30,0.0532,Completed
+STR-1194,2026-03-25,Random Forest - Full,229,30,0.4648,Completed
+STR-1198,2026-02-18,Rolling Average,229,30,0.0541,Completed
+STR-1198,2026-02-18,Seasonal Naive,229,30,0.0533,Completed
+STR-1198,2026-02-18,Random Forest - Full,229,30,0.4598,Completed
+STR-1198,2026-02-25,Rolling Average,229,30,0.0532,Completed
+STR-1198,2026-02-25,Seasonal Naive,229,30,0.0531,Completed
+STR-1198,2026-02-25,Random Forest - Full,229,30,0.4544,Completed
+STR-1198,2026-03-04,Rolling Average,229,30,0.0541,Completed
+STR-1198,2026-03-04,Seasonal Naive,229,30,0.0624,Completed
+STR-1198,2026-03-04,Random Forest - Full,229,30,0.4637,Completed
+STR-1198,2026-03-11,Rolling Average,229,30,0.0532,Completed
+STR-1198,2026-03-11,Seasonal Naive,229,30,0.0531,Completed
+STR-1198,2026-03-11,Random Forest - Full,229,30,0.45,Completed
+STR-1198,2026-03-18,Rolling Average,229,30,0.053,Completed
+STR-1198,2026-03-18,Seasonal Naive,229,30,0.0604,Completed
+STR-1198,2026-03-18,Random Forest - Full,229,30,0.4626,Completed
+STR-1198,2026-03-25,Rolling Average,229,30,0.053,Completed
+STR-1198,2026-03-25,Seasonal Naive,229,30,0.0527,Completed
+STR-1198,2026-03-25,Random Forest - Full,229,30,0.4523,Completed
+STR-1203,2026-02-18,Rolling Average,227,30,0.0526,Completed
+STR-1203,2026-02-18,Seasonal Naive,227,30,0.0532,Completed
+STR-1203,2026-02-18,Random Forest - Full,227,30,0.4737,Completed
+STR-1203,2026-02-25,Rolling Average,227,30,0.0557,Completed
+STR-1203,2026-02-25,Seasonal Naive,227,30,0.0551,Completed
+STR-1203,2026-02-25,Random Forest - Full,227,30,0.4738,Completed
+STR-1203,2026-03-04,Rolling Average,227,30,0.0547,Completed
+STR-1203,2026-03-04,Seasonal Naive,227,30,0.0622,Completed
+STR-1203,2026-03-04,Random Forest - Full,227,30,0.4736,Completed
+STR-1203,2026-03-11,Rolling Average,227,30,0.0538,Completed
+STR-1203,2026-03-11,Seasonal Naive,227,30,0.0536,Completed
+STR-1203,2026-03-11,Random Forest - Full,227,30,0.4545,Completed
+STR-1203,2026-03-18,Rolling Average,227,30,0.0527,Completed
+STR-1203,2026-03-18,Seasonal Naive,227,30,0.0533,Completed
+STR-1203,2026-03-18,Random Forest - Full,227,30,0.4555,Completed
+STR-1203,2026-03-25,Rolling Average,227,30,0.054,Completed
+STR-1203,2026-03-25,Seasonal Naive,227,30,0.0525,Completed
+STR-1203,2026-03-25,Random Forest - Full,227,30,0.4594,Completed
+STR-1219,2026-02-18,Rolling Average,224,30,0.0526,Completed
+STR-1219,2026-02-18,Seasonal Naive,224,30,0.0514,Completed
+STR-1219,2026-02-18,Random Forest - Full,224,30,0.462,Completed
+STR-1219,2026-02-25,Rolling Average,224,30,0.0544,Completed
+STR-1219,2026-02-25,Seasonal Naive,224,30,0.0517,Completed
+STR-1219,2026-02-25,Random Forest - Full,224,30,0.4567,Completed
+STR-1219,2026-03-04,Rolling Average,224,30,0.053,Completed
+STR-1219,2026-03-04,Seasonal Naive,224,30,0.0535,Completed
+STR-1219,2026-03-04,Random Forest - Full,224,30,0.4473,Completed
+STR-1219,2026-03-11,Rolling Average,224,30,0.053,Completed
+STR-1219,2026-03-11,Seasonal Naive,224,30,0.052,Completed
+STR-1219,2026-03-11,Random Forest - Full,224,30,0.456,Completed
+STR-1219,2026-03-18,Rolling Average,224,30,0.0525,Completed
+STR-1219,2026-03-18,Seasonal Naive,224,30,0.0534,Completed
+STR-1219,2026-03-18,Random Forest - Full,224,30,0.4511,Completed
+STR-1219,2026-03-25,Rolling Average,224,30,0.054,Completed
+STR-1219,2026-03-25,Seasonal Naive,224,30,0.0524,Completed
+STR-1219,2026-03-25,Random Forest - Full,224,30,0.4571,Completed
+STR-1222,2026-02-18,Rolling Average,229,30,0.0574,Completed
+STR-1222,2026-02-18,Seasonal Naive,229,30,0.0536,Completed
+STR-1222,2026-02-18,Random Forest - Full,229,30,0.4533,Completed
+STR-1222,2026-02-25,Rolling Average,229,30,0.0537,Completed
+STR-1222,2026-02-25,Seasonal Naive,229,30,0.0537,Completed
+STR-1222,2026-02-25,Random Forest - Full,229,30,0.4516,Completed
+STR-1222,2026-03-04,Rolling Average,229,30,0.0554,Completed
+STR-1222,2026-03-04,Seasonal Naive,229,30,0.053,Completed
+STR-1222,2026-03-04,Random Forest - Full,229,30,0.4618,Completed
+STR-1222,2026-03-11,Rolling Average,229,30,0.0533,Completed
+STR-1222,2026-03-11,Seasonal Naive,229,30,0.0528,Completed
+STR-1222,2026-03-11,Random Forest - Full,229,30,0.4561,Completed
+STR-1222,2026-03-18,Rolling Average,229,30,0.0531,Completed
+STR-1222,2026-03-18,Seasonal Naive,229,30,0.0523,Completed
+STR-1222,2026-03-18,Random Forest - Full,229,30,0.4502,Completed
+STR-1222,2026-03-25,Rolling Average,229,30,0.0515,Completed
+STR-1222,2026-03-25,Seasonal Naive,229,30,0.052,Completed
+STR-1222,2026-03-25,Random Forest - Full,229,30,0.4609,Completed
+STR-1229,2026-02-18,Rolling Average,227,30,0.0537,Completed
+STR-1229,2026-02-18,Seasonal Naive,227,30,0.0529,Completed
+STR-1229,2026-02-18,Random Forest - Full,227,30,0.4584,Completed
+STR-1229,2026-02-25,Rolling Average,227,30,0.0529,Completed
+STR-1229,2026-02-25,Seasonal Naive,227,30,0.0533,Completed
+STR-1229,2026-02-25,Random Forest - Full,227,30,0.4555,Completed
+STR-1229,2026-03-04,Rolling Average,227,30,0.0541,Completed
+STR-1229,2026-03-04,Seasonal Naive,227,30,0.0544,Completed
+STR-1229,2026-03-04,Random Forest - Full,227,30,0.4514,Completed
+STR-1229,2026-03-11,Rolling Average,227,30,0.0534,Completed
+STR-1229,2026-03-11,Seasonal Naive,227,30,0.0533,Completed
+STR-1229,2026-03-11,Random Forest - Full,227,30,0.4555,Completed
+STR-1229,2026-03-18,Rolling Average,227,30,0.0534,Completed
+STR-1229,2026-03-18,Seasonal Naive,227,30,0.0521,Completed
+STR-1229,2026-03-18,Random Forest - Full,227,30,0.4663,Completed
+STR-1229,2026-03-25,Rolling Average,227,30,0.0532,Completed
+STR-1229,2026-03-25,Seasonal Naive,227,30,0.0535,Completed
+STR-1229,2026-03-25,Random Forest - Full,227,30,0.4571,Completed
+STR-1234,2026-02-18,Rolling Average,213,30,0.0532,Completed
+STR-1234,2026-02-18,Seasonal Naive,213,30,0.0527,Completed
+STR-1234,2026-02-18,Random Forest - Full,213,30,0.4624,Completed
+STR-1234,2026-02-25,Rolling Average,213,30,0.053,Completed
+STR-1234,2026-02-25,Seasonal Naive,213,30,0.053,Completed
+STR-1234,2026-02-25,Random Forest - Full,213,30,0.4457,Completed
+STR-1234,2026-03-04,Rolling Average,213,30,0.0529,Completed
+STR-1234,2026-03-04,Seasonal Naive,213,30,0.0536,Completed
+STR-1234,2026-03-04,Random Forest - Full,213,30,0.4576,Completed
+STR-1234,2026-03-11,Rolling Average,213,30,0.053,Completed
+STR-1234,2026-03-11,Seasonal Naive,213,30,0.0531,Completed
+STR-1234,2026-03-11,Random Forest - Full,213,30,0.4538,Completed
+STR-1234,2026-03-18,Rolling Average,213,30,0.0521,Completed
+STR-1234,2026-03-18,Seasonal Naive,213,30,0.053,Completed
+STR-1234,2026-03-18,Random Forest - Full,213,30,0.4495,Completed
+STR-1234,2026-03-25,Rolling Average,213,30,0.0535,Completed
+STR-1234,2026-03-25,Seasonal Naive,213,30,0.0522,Completed
+STR-1234,2026-03-25,Random Forest - Full,213,30,0.4551,Completed
+STR-1235,2026-02-18,Rolling Average,229,30,0.0538,Completed
+STR-1235,2026-02-18,Seasonal Naive,229,30,0.0523,Completed
+STR-1235,2026-02-18,Random Forest - Full,229,30,0.4604,Completed
+STR-1235,2026-02-25,Rolling Average,229,30,0.0541,Completed
+STR-1235,2026-02-25,Seasonal Naive,229,30,0.0533,Completed
+STR-1235,2026-02-25,Random Forest - Full,229,30,0.4531,Completed
+STR-1235,2026-03-04,Rolling Average,229,30,0.0536,Completed
+STR-1235,2026-03-04,Seasonal Naive,229,30,0.085,Completed
+STR-1235,2026-03-04,Random Forest - Full,229,30,0.4468,Completed
+STR-1235,2026-03-11,Rolling Average,229,30,0.0544,Completed
+STR-1235,2026-03-11,Seasonal Naive,229,30,0.0528,Completed
+STR-1235,2026-03-11,Random Forest - Full,229,30,0.4528,Completed
+STR-1235,2026-03-18,Rolling Average,229,30,0.0533,Completed
+STR-1235,2026-03-18,Seasonal Naive,229,30,0.052,Completed
+STR-1235,2026-03-18,Random Forest - Full,229,30,0.4601,Completed
+STR-1235,2026-03-25,Rolling Average,229,30,0.0537,Completed
+STR-1235,2026-03-25,Seasonal Naive,229,30,0.0523,Completed
+STR-1235,2026-03-25,Random Forest - Full,229,30,0.4543,Completed
+STR-1237,2026-02-18,Rolling Average,224,30,0.0533,Completed
+STR-1237,2026-02-18,Seasonal Naive,224,30,0.0526,Completed
+STR-1237,2026-02-18,Random Forest - Full,224,30,0.4616,Completed
+STR-1237,2026-02-25,Rolling Average,224,30,0.0517,Completed
+STR-1237,2026-02-25,Seasonal Naive,224,30,0.0528,Completed
+STR-1237,2026-02-25,Random Forest - Full,224,30,0.4536,Completed
+STR-1237,2026-03-04,Rolling Average,224,30,0.0528,Completed
+STR-1237,2026-03-04,Seasonal Naive,224,30,0.0532,Completed
+STR-1237,2026-03-04,Random Forest - Full,224,30,0.4586,Completed
+STR-1237,2026-03-11,Rolling Average,224,30,0.0525,Completed
+STR-1237,2026-03-11,Seasonal Naive,224,30,0.0529,Completed
+STR-1237,2026-03-11,Random Forest - Full,224,30,0.4648,Completed
+STR-1237,2026-03-18,Rolling Average,224,30,0.0579,Completed
+STR-1237,2026-03-18,Seasonal Naive,224,30,0.0556,Completed
+STR-1237,2026-03-18,Random Forest - Full,224,30,0.4566,Completed
+STR-1237,2026-03-25,Rolling Average,224,30,0.0537,Completed
+STR-1237,2026-03-25,Seasonal Naive,224,30,0.0535,Completed
+STR-1237,2026-03-25,Random Forest - Full,224,30,0.4523,Completed
+STR-1253,2026-02-18,Rolling Average,226,30,0.0539,Completed
+STR-1253,2026-02-18,Seasonal Naive,226,30,0.0534,Completed
+STR-1253,2026-02-18,Random Forest - Full,226,30,0.4515,Completed
+STR-1253,2026-02-25,Rolling Average,226,30,0.0539,Completed
+STR-1253,2026-02-25,Seasonal Naive,226,30,0.053,Completed
+STR-1253,2026-02-25,Random Forest - Full,226,30,0.4517,Completed
+STR-1253,2026-03-04,Rolling Average,226,30,0.0532,Completed
+STR-1253,2026-03-04,Seasonal Naive,226,30,0.0542,Completed
+STR-1253,2026-03-04,Random Forest - Full,226,30,0.4544,Completed
+STR-1253,2026-03-11,Rolling Average,226,30,0.053,Completed
+STR-1253,2026-03-11,Seasonal Naive,226,30,0.0526,Completed
+STR-1253,2026-03-11,Random Forest - Full,226,30,0.4595,Completed
+STR-1253,2026-03-18,Rolling Average,226,30,0.053,Completed
+STR-1253,2026-03-18,Seasonal Naive,226,30,0.052,Completed
+STR-1253,2026-03-18,Random Forest - Full,226,30,0.4488,Completed
+STR-1253,2026-03-25,Rolling Average,226,30,0.0534,Completed
+STR-1253,2026-03-25,Seasonal Naive,226,30,0.0834,Completed
+STR-1253,2026-03-25,Random Forest - Full,226,30,0.4542,Completed
+STR-1255,2026-02-18,Rolling Average,225,30,0.0533,Completed
+STR-1255,2026-02-18,Seasonal Naive,225,30,0.0534,Completed
+STR-1255,2026-02-18,Random Forest - Full,225,30,0.4601,Completed
+STR-1255,2026-02-25,Rolling Average,225,30,0.0541,Completed
+STR-1255,2026-02-25,Seasonal Naive,225,30,0.0538,Completed
+STR-1255,2026-02-25,Random Forest - Full,225,30,0.4519,Completed
+STR-1255,2026-03-04,Rolling Average,225,30,0.0551,Completed
+STR-1255,2026-03-04,Seasonal Naive,225,30,0.0532,Completed
+STR-1255,2026-03-04,Random Forest - Full,225,30,0.4588,Completed
+STR-1255,2026-03-11,Rolling Average,225,30,0.0555,Completed
+STR-1255,2026-03-11,Seasonal Naive,225,30,0.055,Completed
+STR-1255,2026-03-11,Random Forest - Full,225,30,0.4623,Completed
+STR-1255,2026-03-18,Rolling Average,225,30,0.0541,Completed
+STR-1255,2026-03-18,Seasonal Naive,225,30,0.0531,Completed
+STR-1255,2026-03-18,Random Forest - Full,225,30,0.4435,Completed
+STR-1255,2026-03-25,Rolling Average,225,30,0.054,Completed
+STR-1255,2026-03-25,Seasonal Naive,225,30,0.0531,Completed
+STR-1255,2026-03-25,Random Forest - Full,225,30,0.5979,Completed
+STR-1305,2026-02-18,Rolling Average,220,30,0.0575,Completed
+STR-1305,2026-02-18,Seasonal Naive,220,30,0.0527,Completed
+STR-1305,2026-02-18,Random Forest - Full,220,30,0.4612,Completed
+STR-1305,2026-02-25,Rolling Average,220,30,0.0535,Completed
+STR-1305,2026-02-25,Seasonal Naive,220,30,0.0527,Completed
+STR-1305,2026-02-25,Random Forest - Full,220,30,0.4616,Completed
+STR-1305,2026-03-04,Rolling Average,220,30,0.0547,Completed
+STR-1305,2026-03-04,Seasonal Naive,220,30,0.0532,Completed
+STR-1305,2026-03-04,Random Forest - Full,220,30,0.4525,Completed
+STR-1305,2026-03-11,Rolling Average,220,30,0.057,Completed
+STR-1305,2026-03-11,Seasonal Naive,220,30,0.0568,Completed
+STR-1305,2026-03-11,Random Forest - Full,220,30,0.4626,Completed
+STR-1305,2026-03-18,Rolling Average,220,30,0.054,Completed
+STR-1305,2026-03-18,Seasonal Naive,220,30,0.0584,Completed
+STR-1305,2026-03-18,Random Forest - Full,220,30,0.4512,Completed
+STR-1305,2026-03-25,Rolling Average,220,30,0.0632,Completed
+STR-1305,2026-03-25,Seasonal Naive,220,30,0.1919,Completed
+STR-1305,2026-03-25,Random Forest - Full,220,30,0.4882,Completed
+STR-1308,2026-02-18,Rolling Average,214,30,0.1162,Completed
+STR-1308,2026-02-18,Seasonal Naive,214,30,0.0627,Completed
+STR-1308,2026-02-18,Random Forest - Full,214,30,0.4967,Completed
+STR-1308,2026-02-25,Rolling Average,214,30,0.0607,Completed
+STR-1308,2026-02-25,Seasonal Naive,214,30,0.0554,Completed
+STR-1308,2026-02-25,Random Forest - Full,214,30,0.4606,Completed
+STR-1308,2026-03-04,Rolling Average,214,30,0.0535,Completed
+STR-1308,2026-03-04,Seasonal Naive,214,30,0.0626,Completed
+STR-1308,2026-03-04,Random Forest - Full,214,30,0.4772,Completed
+STR-1308,2026-03-11,Rolling Average,214,30,0.053,Completed
+STR-1308,2026-03-11,Seasonal Naive,214,30,0.0526,Completed
+STR-1308,2026-03-11,Random Forest - Full,214,30,0.4542,Completed
+STR-1308,2026-03-18,Rolling Average,214,30,0.0533,Completed
+STR-1308,2026-03-18,Seasonal Naive,214,30,0.0527,Completed
+STR-1308,2026-03-18,Random Forest - Full,214,30,0.5135,Completed
+STR-1308,2026-03-25,Rolling Average,214,30,0.0534,Completed
+STR-1308,2026-03-25,Seasonal Naive,214,30,0.0532,Completed
+STR-1308,2026-03-25,Random Forest - Full,214,30,0.4664,Completed
+STR-1335,2026-02-18,Rolling Average,221,30,0.0542,Completed
+STR-1335,2026-02-18,Seasonal Naive,221,30,0.052,Completed
+STR-1335,2026-02-18,Random Forest - Full,221,30,0.458,Completed
+STR-1335,2026-02-25,Rolling Average,221,30,0.054,Completed
+STR-1335,2026-02-25,Seasonal Naive,221,30,0.0539,Completed
+STR-1335,2026-02-25,Random Forest - Full,221,30,0.4673,Completed
+STR-1335,2026-03-04,Rolling Average,221,30,0.0561,Completed
+STR-1335,2026-03-04,Seasonal Naive,221,30,0.0545,Completed
+STR-1335,2026-03-04,Random Forest - Full,221,30,0.4572,Completed
+STR-1335,2026-03-11,Rolling Average,221,30,0.0542,Completed
+STR-1335,2026-03-11,Seasonal Naive,221,30,0.0532,Completed
+STR-1335,2026-03-11,Random Forest - Full,221,30,0.4656,Completed
+STR-1335,2026-03-18,Rolling Average,221,30,0.0591,Completed
+STR-1335,2026-03-18,Seasonal Naive,221,30,0.0534,Completed
+STR-1335,2026-03-18,Random Forest - Full,221,30,0.449,Completed
+STR-1335,2026-03-25,Rolling Average,221,30,0.0525,Completed
+STR-1335,2026-03-25,Seasonal Naive,221,30,0.0522,Completed
+STR-1335,2026-03-25,Random Forest - Full,221,30,0.4508,Completed
+STR-1338,2026-02-18,Rolling Average,223,30,0.0532,Completed
+STR-1338,2026-02-18,Seasonal Naive,223,30,0.0519,Completed
+STR-1338,2026-02-18,Random Forest - Full,223,30,0.4466,Completed
+STR-1338,2026-02-25,Rolling Average,223,30,0.0532,Completed
+STR-1338,2026-02-25,Seasonal Naive,223,30,0.0518,Completed
+STR-1338,2026-02-25,Random Forest - Full,223,30,0.4551,Completed
+STR-1338,2026-03-04,Rolling Average,223,30,0.054,Completed
+STR-1338,2026-03-04,Seasonal Naive,223,30,0.0536,Completed
+STR-1338,2026-03-04,Random Forest - Full,223,30,0.4604,Completed
+STR-1338,2026-03-11,Rolling Average,223,30,0.053,Completed
+STR-1338,2026-03-11,Seasonal Naive,223,30,0.053,Completed
+STR-1338,2026-03-11,Random Forest - Full,223,30,0.4536,Completed
+STR-1338,2026-03-18,Rolling Average,223,30,0.0549,Completed
+STR-1338,2026-03-18,Seasonal Naive,223,30,0.0532,Completed
+STR-1338,2026-03-18,Random Forest - Full,223,30,0.45,Completed
+STR-1338,2026-03-25,Rolling Average,223,30,0.0534,Completed
+STR-1338,2026-03-25,Seasonal Naive,223,30,0.054,Completed
+STR-1338,2026-03-25,Random Forest - Full,223,30,0.454,Completed
+STR-1344,2026-02-18,Rolling Average,216,30,0.0537,Completed
+STR-1344,2026-02-18,Seasonal Naive,216,30,0.0541,Completed
+STR-1344,2026-02-18,Random Forest - Full,216,30,0.4691,Completed
+STR-1344,2026-02-25,Rolling Average,216,30,0.0541,Completed
+STR-1344,2026-02-25,Seasonal Naive,216,30,0.053,Completed
+STR-1344,2026-02-25,Random Forest - Full,216,30,0.4625,Completed
+STR-1344,2026-03-04,Rolling Average,216,30,0.0542,Completed
+STR-1344,2026-03-04,Seasonal Naive,216,30,0.0521,Completed
+STR-1344,2026-03-04,Random Forest - Full,216,30,0.4531,Completed
+STR-1344,2026-03-11,Rolling Average,216,30,0.076,Completed
+STR-1344,2026-03-11,Seasonal Naive,216,30,0.0703,Completed
+STR-1344,2026-03-11,Random Forest - Full,216,30,0.4727,Completed
+STR-1344,2026-03-18,Rolling Average,216,30,0.0568,Completed
+STR-1344,2026-03-18,Seasonal Naive,216,30,0.052,Completed
+STR-1344,2026-03-18,Random Forest - Full,216,30,0.4687,Completed
+STR-1344,2026-03-25,Rolling Average,216,30,0.0527,Completed
+STR-1344,2026-03-25,Seasonal Naive,216,30,0.0528,Completed
+STR-1344,2026-03-25,Random Forest - Full,216,30,0.4771,Completed
+STR-1348,2026-02-18,Rolling Average,226,30,0.1912,Completed
+STR-1348,2026-02-18,Seasonal Naive,226,30,0.0607,Completed
+STR-1348,2026-02-18,Random Forest - Full,226,30,0.518,Completed
+STR-1348,2026-02-25,Rolling Average,226,30,0.0564,Completed
+STR-1348,2026-02-25,Seasonal Naive,226,30,0.0537,Completed
+STR-1348,2026-02-25,Random Forest - Full,226,30,0.4742,Completed
+STR-1348,2026-03-04,Rolling Average,226,30,0.0563,Completed
+STR-1348,2026-03-04,Seasonal Naive,226,30,0.0541,Completed
+STR-1348,2026-03-04,Random Forest - Full,226,30,0.4619,Completed
+STR-1348,2026-03-11,Rolling Average,226,30,0.057,Completed
+STR-1348,2026-03-11,Seasonal Naive,226,30,0.0608,Completed
+STR-1348,2026-03-11,Random Forest - Full,226,30,0.4806,Completed
+STR-1348,2026-03-18,Rolling Average,226,30,0.0527,Completed
+STR-1348,2026-03-18,Seasonal Naive,226,30,0.0545,Completed
+STR-1348,2026-03-18,Random Forest - Full,226,30,0.4605,Completed
+STR-1348,2026-03-25,Rolling Average,226,30,0.0541,Completed
+STR-1348,2026-03-25,Seasonal Naive,226,30,0.0522,Completed
+STR-1348,2026-03-25,Random Forest - Full,226,30,0.4634,Completed
+STR-1350,2026-02-18,Rolling Average,221,30,0.0539,Completed
+STR-1350,2026-02-18,Seasonal Naive,221,30,0.0535,Completed
+STR-1350,2026-02-18,Random Forest - Full,221,30,0.4573,Completed
+STR-1350,2026-02-25,Rolling Average,221,30,0.0542,Completed
+STR-1350,2026-02-25,Seasonal Naive,221,30,0.0535,Completed
+STR-1350,2026-02-25,Random Forest - Full,221,30,0.4419,Completed
+STR-1350,2026-03-04,Rolling Average,221,30,0.0538,Completed
+STR-1350,2026-03-04,Seasonal Naive,221,30,0.0544,Completed
+STR-1350,2026-03-04,Random Forest - Full,221,30,0.4691,Completed
+STR-1350,2026-03-11,Rolling Average,221,30,0.0542,Completed
+STR-1350,2026-03-11,Seasonal Naive,221,30,0.0526,Completed
+STR-1350,2026-03-11,Random Forest - Full,221,30,0.4503,Completed
+STR-1350,2026-03-18,Rolling Average,221,30,0.0546,Completed
+STR-1350,2026-03-18,Seasonal Naive,221,30,0.0543,Completed
+STR-1350,2026-03-18,Random Forest - Full,221,30,0.447,Completed
+STR-1350,2026-03-25,Rolling Average,221,30,0.0531,Completed
+STR-1350,2026-03-25,Seasonal Naive,221,30,0.0532,Completed
+STR-1350,2026-03-25,Random Forest - Full,221,30,0.4573,Completed
+STR-1353,2026-02-18,Rolling Average,212,30,0.0543,Completed
+STR-1353,2026-02-18,Seasonal Naive,212,30,0.0521,Completed
+STR-1353,2026-02-18,Random Forest - Full,212,30,0.4747,Completed
+STR-1353,2026-02-25,Rolling Average,212,30,0.0552,Completed
+STR-1353,2026-02-25,Seasonal Naive,212,30,0.0658,Completed
+STR-1353,2026-02-25,Random Forest - Full,212,30,0.491,Completed
+STR-1353,2026-03-04,Rolling Average,212,30,0.0539,Completed
+STR-1353,2026-03-04,Seasonal Naive,212,30,0.0928,Completed
+STR-1353,2026-03-04,Random Forest - Full,212,30,0.4665,Completed
+STR-1353,2026-03-11,Rolling Average,212,30,0.0547,Completed
+STR-1353,2026-03-11,Seasonal Naive,212,30,0.0581,Completed
+STR-1353,2026-03-11,Random Forest - Full,212,30,0.5839,Completed
+STR-1353,2026-03-18,Rolling Average,212,30,0.0655,Completed
+STR-1353,2026-03-18,Seasonal Naive,212,30,0.0701,Completed
+STR-1353,2026-03-18,Random Forest - Full,212,30,0.492,Completed
+STR-1353,2026-03-25,Rolling Average,212,30,0.0624,Completed
+STR-1353,2026-03-25,Seasonal Naive,212,30,0.0584,Completed
+STR-1353,2026-03-25,Random Forest - Full,212,30,0.4849,Completed
+STR-1369,2026-02-18,Rolling Average,209,30,0.0595,Completed
+STR-1369,2026-02-18,Seasonal Naive,209,30,0.0613,Completed
+STR-1369,2026-02-18,Random Forest - Full,209,30,0.5207,Completed
+STR-1369,2026-02-25,Rolling Average,209,30,0.0541,Completed
+STR-1369,2026-02-25,Seasonal Naive,209,30,0.0527,Completed
+STR-1369,2026-02-25,Random Forest - Full,209,30,0.6014,Completed
+STR-1369,2026-03-04,Rolling Average,209,30,0.0528,Completed
+STR-1369,2026-03-04,Seasonal Naive,209,30,0.0524,Completed
+STR-1369,2026-03-04,Random Forest - Full,209,30,0.4557,Completed
+STR-1369,2026-03-11,Rolling Average,209,30,0.0536,Completed
+STR-1369,2026-03-11,Seasonal Naive,209,30,0.0603,Completed
+STR-1369,2026-03-11,Random Forest - Full,209,30,0.4784,Completed
+STR-1369,2026-03-18,Rolling Average,209,30,0.0605,Completed
+STR-1369,2026-03-18,Seasonal Naive,209,30,0.0566,Completed
+STR-1369,2026-03-18,Random Forest - Full,209,30,0.471,Completed
+STR-1369,2026-03-25,Rolling Average,209,30,0.0536,Completed
+STR-1369,2026-03-25,Seasonal Naive,209,30,0.0534,Completed
+STR-1369,2026-03-25,Random Forest - Full,209,30,0.4555,Completed

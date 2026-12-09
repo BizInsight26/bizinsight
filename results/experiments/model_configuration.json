@@ -1,0 +1,92 @@
+{
+    "Rolling Average": {
+        "type": "baseline",
+        "features": [
+            "RollingMean7"
+        ],
+        "parameters": {
+            "window_days": 7
+        }
+    },
+    "Seasonal Naive": {
+        "type": "baseline",
+        "features": [
+            "SalesLag7"
+        ],
+        "parameters": {
+            "lag_days": 7,
+            "fallback": "Historical weekday or overall mean"
+        }
+    },
+    "Decision Tree": {
+        "type": "machine_learning",
+        "features": [
+            "DayOfWeek",
+            "Month",
+            "Day",
+            "Quarter",
+            "IsWeekend",
+            "IsChristmasSeason",
+            "IsChristmasEve",
+            "IsValentinesDay",
+            "IsBlackFriday",
+            "SalesLag7",
+            "SalesLag14",
+            "RollingMean7",
+            "RollingMean30",
+            "RecentSalesTrend"
+        ],
+        "parameters": {
+            "max_depth": 15,
+            "min_samples_leaf": 2,
+            "random_state": 42
+        }
+    },
+    "Random Forest - Calendar": {
+        "type": "machine_learning",
+        "features": [
+            "DayOfWeek",
+            "Month",
+            "Day",
+            "Quarter",
+            "IsWeekend",
+            "IsChristmasSeason",
+            "IsChristmasEve",
+            "IsValentinesDay",
+            "IsBlackFriday"
+        ],
+        "parameters": {
+            "n_estimators": 100,
+            "max_depth": 15,
+            "min_samples_leaf": 2,
+            "random_state": 42,
+            "n_jobs": -1
+        }
+    },
+    "Random Forest - Full": {
+        "type": "machine_learning",
+        "features": [
+            "DayOfWeek",
+            "Month",
+            "Day",
+            "Quarter",
+            "IsWeekend",
+            "IsChristmasSeason",
+            "IsChristmasEve",
+            "IsValentinesDay",
+            "IsBlackFriday",
+            "SalesLag7",
+            "SalesLag14",
+            "RollingMean7",
+            "RollingMean30",
+            "RecentSalesTrend"
+        ],
+        "parameters": {
+            "n_estimators": 100,
+            "max_depth": 15,
+            "min_samples_leaf": 2,
+            "random_state": 42,
+            "n_jobs": -1
+        }
+    }
+}
