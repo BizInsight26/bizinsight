@@ -1,8 +1,14 @@
 import numpy as np
 import pandas as pd
+import pytest
+
 
 from src.models.forecasting import forecast_future_sales
 
+@pytest.mark.parametrize("store, days", [
+    ("STR-1006", 7),
+    ("STR-1234", 30)
+])
 
 def test_valid_forecast(store, days):
 

@@ -1,0 +1,7 @@
+Store,Model,MAE,RMSE,TrainingSamples,ValidationSamples
+STR-1006,Rolling Average Baseline,494.21,681.79,234,59
+STR-1006,Random Forest,510.7,691.22,234,59
+STR-1234,Rolling Average Baseline,329.17,440.28,219,55
+STR-1234,Random Forest,284.52,371.69,219,55
+STR-1308,Rolling Average Baseline,265.19,352.85,220,56
+STR-1308,Random Forest,226.18,307.13,220,56

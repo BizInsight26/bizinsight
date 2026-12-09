@@ -6,11 +6,21 @@ from tempfile import TemporaryDirectory
 import shutil
 import logging
 
-from fastapi import UploadFile, File, HTTPException
+import pandas as pd
+from fastapi import Form
 
+from src.models.uploaded_forecasting import (
+    forecast_uploaded_sales
+)
+
+from fastapi import UploadFile, File, HTTPException
 from src.pipeline import (
     run_business_analysis,
     run_sales_forecast
+)
+
+from src.models.forecast_recommendations import (
+    generate_forecast_recommendations
 )
 
 from app.serializers import serialize_results
@@ -125,3 +135,80 @@ def forecast_sales(store_id: str, days: int = 7):
             status_code=500,
             detail="An error occurred during forecasting."
         )
+    
+@app.post("/api/forecast/upload", tags=["Sales Forecasting"])
+def forecast_uploaded_dataset(
+        file: UploadFile = File(...),
+        store_id: str = Form(...),
+        days: int = Form(7)
+    ):
+
+        try:
+            extension = Path(file.filename or "").suffix.lower()
+
+            if extension not in [".csv", ".xlsx"]:
+                raise ValueError(
+                    "Unsupported file format. Please upload CSV or XLSX."
+                )
+
+            if extension == ".csv":
+                data = pd.read_csv(file.file)
+            else:
+                data = pd.read_excel(file.file)
+
+            data = data.rename(columns={
+                "Transaction Date": "Date",
+                "Sales Amount": "Sales"
+            })
+
+            result = forecast_uploaded_sales(
+                data,
+                store_id,
+                days
+            )
+
+            forecast = result["predictions"]
+
+            recommendations = generate_forecast_recommendations(
+                forecast,
+                result["historical_sales"],
+                store_id
+            )
+
+            response = {
+                "store_id": store_id,
+                "model": "Random Forest",
+                "source": "uploaded_dataset",
+                "forecast_days": days,
+                "start_date": forecast["Date"].min(),
+                "end_date": forecast["Date"].max(),
+                "total_predicted_sales": round(
+                    forecast["PredictedSales"].sum(), 2
+                ),
+                "average_daily_sales": round(
+                    forecast["PredictedSales"].mean(), 2
+                ),
+                "predictions": forecast,
+                "historical_sales": result["historical_sales"],
+                "evaluation": result["evaluation"],
+                "recommendations": recommendations
+            }
+
+            return serialize_results(response)
+
+        except ValueError as error:
+            raise HTTPException(
+                status_code=400,
+                detail=str(error)
+            )
+
+        except Exception:
+            logging.exception("Uploaded forecasting failed")
+
+            raise HTTPException(
+                status_code=500,
+                detail="An error occurred during uploaded-data forecasting."
+            )
+
+        finally:
+            file.file.close()
