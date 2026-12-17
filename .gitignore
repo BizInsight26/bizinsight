@@ -22,6 +22,11 @@ data/processed/*
 *.pkl
 *.joblib
 
+# Required application model artifacts
+!models/advanced_features_2026.pkl
+!models/advanced_random_forest_2026.pkl
+!models/historical_sales_2026.pkl
+
 # macOS
 .DS_Store
 
