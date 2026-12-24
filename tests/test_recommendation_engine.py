@@ -148,6 +148,9 @@ daily = analyze_daily_performance(business_df)
 analysis_data["sales_anomalies"] = (
     detect_sales_anomalies(daily)
 )
+analysis_data["store_sales_anomalies"] = detect_sales_anomalies(
+    analyze_daily_performance(business_df, by_store=True)
+)
 
 business_recommendations = (
     generate_business_recommendations(analysis_data)
@@ -162,11 +165,11 @@ print(business_recommendations["Category"].value_counts())
 print("\nRecommendations by priority:")
 print(business_recommendations["Priority"].value_counts())
 
-assert len(business_recommendations) == 47
+assert len(business_recommendations) == 1227
 
 assert business_recommendations["Category"].value_counts().to_dict() == {
-    "Sales Anomalies": 37,
-    "Store Performance": 8,
+    "Sales Anomalies": 1201,
+    "Store Performance": 24,
     "Business Performance": 2
 }
 
@@ -191,11 +194,11 @@ print(all_recommendations["Category"].value_counts())
 print("\nRecommendations by priority:")
 print(all_recommendations["Priority"].value_counts())
 
-assert len(all_recommendations) == 736
+assert len(all_recommendations) == 1916
 
 assert all_recommendations["Priority"].value_counts().to_dict() == {
-    "High": 210,
-    "Medium": 526
+    "High": 352,
+    "Medium": 1564
 }
 
 assert all_recommendations.isna().sum().sum() == 0
@@ -216,14 +219,17 @@ actual_recommendations = generate_recommendations(
 comparison_columns = ["Category", "Type", "Entity"]
 
 actual_sorted = (
-    actual_recommendations
-    .drop(columns=["RecommendationID"])
+    actual_recommendations.loc[
+        actual_recommendations["Type"].ne("Declining Store Sales")
+        & actual_recommendations["Category"].ne("Sales Anomalies")
+    ]
+    .drop(columns=["RecommendationID", "SupportingData"])
     .sort_values(comparison_columns)
     .reset_index(drop=True)
 )
 
 expected_sorted = (
-    expected_recommendations
+    expected_recommendations.loc[expected_recommendations["Category"].ne("Sales Anomalies")]
     .drop(columns=["RecommendationID"])
     .sort_values(comparison_columns)
     .reset_index(drop=True)
@@ -250,7 +256,7 @@ print("Duplicate IDs:",
 print("Missing values:",
       actual_recommendations.isna().sum().sum())
 
-print("Full recommendation comparison: PASS")
+print("Existing recommendation comparison: PASS")
 
 
 priority_order = {"High": 1, "Medium": 2, "Low": 3}

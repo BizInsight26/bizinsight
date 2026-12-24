@@ -25,21 +25,22 @@ def test_business_pipeline():
     assert metadata["total_stores"] == 40
     assert metadata["total_products"] == 2326
 
-    assert len(analysis) == 12
+    assert len(analysis) == 13
     assert len(analysis["high_return_products"]) == 347
-    assert len(analysis["sales_anomalies"]) == 108
+    assert len(analysis["sales_anomalies"]) == 33
+    assert len(analysis["store_sales_anomalies"]) == 1330
 
     assert np.isclose(
         analysis["business_kpis"]["NetSales"],
         10482110.25
     )
 
-    assert len(recommendations) == 736
+    assert len(recommendations) == 1916
     assert recommendations["RecommendationID"].is_unique
     assert recommendations.isnull().sum().sum() == 0
 
-    assert (recommendations["Priority"] == "High").sum() == 210
-    assert (recommendations["Priority"] == "Medium").sum() == 526
+    assert (recommendations["Priority"] == "High").sum() == 352
+    assert (recommendations["Priority"] == "Medium").sum() == 1564
 
     print("PASS: Business analysis pipeline")
     print("PASS: KPI validation")

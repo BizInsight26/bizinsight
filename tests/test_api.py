@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -43,8 +44,35 @@ def test_business_analysis():
 
     assert data["metadata"]["total_records"] == 125751
     assert data["metadata"]["total_stores"] == 40
-    assert len(data["analysis"]) == 12
-    assert len(data["recommendations"]) == 736
+    assert len(data["analysis"]) == 13
+    assert len(data["analysis"]["sales_anomalies"]) == 33
+    assert len(data["analysis"]["store_sales_anomalies"]) == 1330
+    assert all(row["Store"] for row in data["analysis"]["store_sales_anomalies"])
+    assert len(data["recommendations"]) == 1916
+    metric_labels_by_type = {
+        "Popular but Low Margin": ["Net units sold", "Gross margin"],
+        "Hidden High Margin": ["Net units sold", "Gross margin"],
+        "Loss-Making Product": ["Gross loss"],
+        "Low Promotion Profitability": ["Net sales", "Gross profit", "Gross margin"],
+        "High Return Rate": ["Units returned", "Units sold", "Return rate", "Return value"],
+        "Declining Monthly Sales": ["Monthly net sales change", "Monthly net sales"],
+        "Declining Store Sales": ["30-day change in average daily net sales"],
+        "Underperforming Store": ["Average daily gross profit", "Store median daily gross profit"],
+        "Unusually High Sales": ["Actual net sales", "Expected net sales", "Sales deviation"],
+        "Unusually Low Sales": ["Actual net sales", "Expected net sales", "Sales deviation"],
+    }
+    assert {row["Type"] for row in data["recommendations"]} == set(metric_labels_by_type)
+    for row in data["recommendations"]:
+        metrics = row["SupportingData"]
+        assert [metric["Label"] for metric in metrics] == metric_labels_by_type[row["Type"]]
+        for metric in metrics:
+            assert isinstance(metric["Value"], (int, float))
+            assert math.isfinite(metric["Value"])
+            assert metric["Unit"] in {"amount", "percent", "quantity"}
+    assert sum(
+        row["Type"] == "Declining Store Sales"
+        for row in data["recommendations"]
+    ) == 16
 
     print("PASS: Business analysis API")
 

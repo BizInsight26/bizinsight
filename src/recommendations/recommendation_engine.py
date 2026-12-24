@@ -1,4 +1,20 @@
+import math
+
 import pandas as pd
+
+
+RECOMMENDATION_COLUMNS = [
+    "Category", "Type", "Entity", "Priority", "Finding", "Recommendation",
+    "SupportingData",
+]
+
+
+def supporting_data(*metrics):
+    return [
+        {"Label": label, "Value": float(value), "Unit": unit}
+        for label, value, unit in metrics
+        if pd.notna(value) and math.isfinite(value)
+    ]
 
 
 def generate_product_recommendations(data):
@@ -12,6 +28,10 @@ def generate_product_recommendations(data):
             "Type": "Popular but Low Margin",
             "Entity": row["ProductID"],
             "Priority": "High",
+            "SupportingData": supporting_data(
+                ("Net units sold", row["NetUnitsSold"], "quantity"),
+                ("Gross margin", row["GrossMargin"], "percent"),
+            ),
             "Finding": (
                 f"Product sold {row['NetUnitsSold']:.0f} net units "
                 f"with a gross margin of "
@@ -31,6 +51,10 @@ def generate_product_recommendations(data):
             "Type": "Hidden High Margin",
             "Entity": row["ProductID"],
             "Priority": "Medium",
+            "SupportingData": supporting_data(
+                ("Net units sold", row["NetUnitsSold"], "quantity"),
+                ("Gross margin", row["GrossMargin"], "percent"),
+            ),
             "Finding": (
                 f"Product has a gross margin of "
                 f"{row['GrossMargin']:.2f}% but sold only "
@@ -49,6 +73,9 @@ def generate_product_recommendations(data):
             "Type": "Loss-Making Product",
             "Entity": row["ProductID"],
             "Priority": "High",
+            "SupportingData": supporting_data(
+                ("Gross loss", abs(row["GrossProfit"]), "amount"),
+            ),
             "Finding": (
                 f"Product generated a gross loss of "
                 f"{abs(row['GrossProfit']):,.2f}."
@@ -60,14 +87,7 @@ def generate_product_recommendations(data):
             )
         })
 
-    return pd.DataFrame(recommendations, columns=[
-        "Category",
-        "Type",
-        "Entity",
-        "Priority",
-        "Finding",
-        "Recommendation"
-    ])
+    return pd.DataFrame(recommendations, columns=RECOMMENDATION_COLUMNS)
 
 
 
@@ -105,6 +125,11 @@ def generate_promotion_recommendations(data):
             "Type": "Low Promotion Profitability",
             "Entity": row["SalesType"],
             "Priority": priority,
+            "SupportingData": supporting_data(
+                ("Net sales", row["NetSales"], "amount"),
+                ("Gross profit", row["GrossProfit"], "amount"),
+                ("Gross margin", row["GrossMargin"], "percent"),
+            ),
             "Finding": (
                 f"Generated net sales of {row['NetSales']:,.2f} "
                 f"and gross profit of {row['GrossProfit']:,.2f}, "
@@ -114,14 +139,7 @@ def generate_promotion_recommendations(data):
             "Recommendation": recommendation
         })
 
-    return pd.DataFrame(recommendations, columns=[
-        "Category",
-        "Type",
-        "Entity",
-        "Priority",
-        "Finding",
-        "Recommendation"
-    ])
+    return pd.DataFrame(recommendations, columns=RECOMMENDATION_COLUMNS)
 
 
 
@@ -141,6 +159,12 @@ def generate_return_recommendations(data):
             "Type": "High Return Rate",
             "Entity": row["ProductID"],
             "Priority": priority,
+            "SupportingData": supporting_data(
+                ("Units returned", row["UnitsReturned"], "quantity"),
+                ("Units sold", row["UnitsSold"], "quantity"),
+                ("Return rate", row["ReturnRate"], "percent"),
+                ("Return value", row["ReturnValue"], "amount"),
+            ),
             "Finding": (
                 f"Product recorded {row['UnitsReturned']:.0f} "
                 f"returned units out of "
@@ -158,14 +182,7 @@ def generate_return_recommendations(data):
             )
         })
 
-    return pd.DataFrame(recommendations, columns=[
-        "Category",
-        "Type",
-        "Entity",
-        "Priority",
-        "Finding",
-        "Recommendation"
-    ])
+    return pd.DataFrame(recommendations, columns=RECOMMENDATION_COLUMNS)
 
 
 
@@ -187,6 +204,10 @@ def generate_business_recommendations(data):
                 "Type": "Declining Monthly Sales",
                 "Entity": str(row["Month"]),
                 "Priority": "High",
+                "SupportingData": supporting_data(
+                    ("Monthly net sales change", row["SalesGrowth"], "percent"),
+                    ("Monthly net sales", row["NetSales"], "amount"),
+                ),
                 "Finding": (
                     f"Monthly net sales decreased by "
                     f"{abs(row['SalesGrowth']):.2f}% "
@@ -206,6 +227,28 @@ def generate_business_recommendations(data):
 
     for _, row in stores.iterrows():
 
+        if row.get("RecentSalesTrend") == "Declining":
+
+            recommendations.append({
+                "Category": "Store Performance",
+                "Type": "Declining Store Sales",
+                "Entity": row["Store"],
+                "Priority": "Medium",
+                "SupportingData": supporting_data(
+                    ("30-day change in average daily net sales", row["RecentSalesChangePct"], "percent"),
+                ),
+                "Finding": (
+                    f"Average daily net sales fell "
+                    f"{abs(row['RecentSalesChangePct']):.2f}% in the latest "
+                    f"30 calendar days compared with the preceding 30 days."
+                ),
+                "Recommendation": (
+                    "Check for stockouts, changes in opening hours, "
+                    "promotions, or local demand during the recent period. "
+                    "Prioritize the largest verified cause."
+                )
+            })
+
         if row["AverageDailyProfit"] < average_daily_profit * 0.70:
 
             recommendations.append({
@@ -213,6 +256,10 @@ def generate_business_recommendations(data):
                 "Type": "Underperforming Store",
                 "Entity": row["Store"],
                 "Priority": "Medium",
+                "SupportingData": supporting_data(
+                    ("Average daily gross profit", row["AverageDailyProfit"], "amount"),
+                    ("Store median daily gross profit", average_daily_profit, "amount"),
+                ),
                 "Finding": (
                     f"Average daily gross profit is "
                     f"{row['AverageDailyProfit']:,.2f}, "
@@ -226,52 +273,69 @@ def generate_business_recommendations(data):
                 )
             })
 
-    # Sales anomalies
-    for _, row in data["sales_anomalies"].iterrows():
+    recommendations.extend(generate_sales_anomaly_recommendations(
+        data["sales_anomalies"], data.get("store_sales_anomalies", pd.DataFrame())
+    ))
 
-        deviation = row["SalesDeviation"]
+    return pd.DataFrame(recommendations, columns=RECOMMENDATION_COLUMNS)
 
-        if deviation <= -50:
 
-            recommendation = (
-                "Investigate potential stock shortages, "
-                "store closures, reporting issues or "
-                "changes in customer demand."
-            )
+def generate_sales_anomaly_recommendations(business_anomalies, store_anomalies):
+    recommendations = []
+    covered_business_events = set()
+    recommended_events = set()
 
-        elif deviation >= 100:
+    for anomalies in (store_anomalies, business_anomalies):
+        for row in anomalies.itertuples(index=False):
+            deviation = row.SalesDeviation
+            if deviation <= -50:
+                recommendation = (
+                    "Check inventory availability, opening hours and transaction "
+                    "reporting for the affected date. If those are consistent, "
+                    "review changes in local demand."
+                )
+            elif deviation >= 100:
+                recommendation = (
+                    "Check promotions, local events and unusually large "
+                    "transactions. Verify the sales increase before repeating "
+                    "any changes."
+                )
+            else:
+                continue
 
-            recommendation = (
-                "Investigate the factors behind unusually "
-                "high sales. Consider whether successful "
-                "promotions or demand patterns can be repeated."
-            )
+            store = getattr(row, "Store", None)
+            date = pd.Timestamp(row.Date).strftime("%Y-%m-%d")
+            date_and_type = (date, row.AnomalyType)
+            event = (store, *date_and_type)
+            if event in recommended_events or (
+                store is None and date_and_type in covered_business_events
+            ):
+                continue
 
-        else:
-            continue
+            recommended_events.add(event)
+            if store is not None:
+                covered_business_events.add(date_and_type)
 
-        recommendations.append({
-            "Category": "Sales Anomalies",
-            "Type": row["AnomalyType"],
-            "Entity": pd.Timestamp(row["Date"]).strftime("%Y-%m-%d"),
-            "Priority": "High" if deviation < 0 else "Medium",
-            "Finding": (
-                f"Daily net sales were {row['NetSales']:,.2f}, "
-                f"compared to expected sales of "
-                f"{row['ExpectedSales']:,.2f}. "
-                f"Sales deviation: {deviation:+.2f}%."
-            ),
-            "Recommendation": recommendation
-        })
+            location = f"at {store}" if store is not None else "across all stores"
+            recommendations.append({
+                "Category": "Sales Anomalies",
+                "Type": row.AnomalyType,
+                "Entity": f"{store} · {date}" if store is not None else date,
+                "Priority": "High" if deviation < 0 else "Medium",
+                "SupportingData": supporting_data(
+                    ("Actual net sales", row.NetSales, "amount"),
+                    ("Expected net sales", row.ExpectedSales, "amount"),
+                    ("Sales deviation", deviation, "percent"),
+                ),
+                "Finding": (
+                    f"Daily net sales {location} were {row.NetSales:,.2f}, "
+                    f"compared with expected sales of {row.ExpectedSales:,.2f} "
+                    f"({deviation:+.2f}%)."
+                ),
+                "Recommendation": recommendation,
+            })
 
-    return pd.DataFrame(recommendations, columns=[
-        "Category",
-        "Type",
-        "Entity",
-        "Priority",
-        "Finding",
-        "Recommendation"
-    ])
+    return recommendations
 
 
 

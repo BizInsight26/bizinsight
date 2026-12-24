@@ -126,12 +126,13 @@ def calculate_business_kpis(df):
 
 def analyze_monthly_performance(df):
 
-    monthly = df.groupby("YearMonth").agg(
+    daily_dates = df["Date"].dt.normalize()
+    monthly = df.assign(CalendarDate=daily_dates).groupby("YearMonth").agg(
         NetSales=("Sales", "sum"),
         COGS=("COGS", "sum"),
         GrossProfit=("GrossProfit", "sum"),
         NetUnitsSold=("QuantitySold", "sum"),
-        DaysRecorded=("Date", "nunique")
+        DaysRecorded=("CalendarDate", "nunique")
     ).reset_index()
 
     monthly = monthly.rename(
@@ -162,6 +163,14 @@ def analyze_monthly_performance(df):
         monthly["CompleteMonth"].shift(fill_value=False) &
         pd.to_datetime(monthly["Month"]).dt.to_period("M")
         .diff().apply(lambda x: getattr(x, "n", None) == 1)
+    )
+
+    daily_sales = monthly["NetSales"] / monthly["DaysRecorded"]
+    previous_daily_sales = daily_sales.shift()
+    monthly["DailySalesGrowth"] = (
+        (daily_sales - previous_daily_sales)
+        / previous_daily_sales.where(comparable & (previous_daily_sales > 0))
+        * 100
     )
 
     monthly.loc[
@@ -257,6 +266,50 @@ def detect_loss_making_products(products):
 
 
 
+STORE_TREND_WINDOW_DAYS = 30
+STORE_TREND_THRESHOLD_PCT = 5
+
+
+def analyze_store_sales_trends(df):
+    calendar_dates = df["Date"].dt.normalize()
+    end_date = calendar_dates.max()
+    window = pd.Timedelta(days=STORE_TREND_WINDOW_DAYS)
+    recent_start = end_date - window + pd.Timedelta(days=1)
+    previous_start = recent_start - window
+
+    def covered_sales(start, end):
+        covered = calendar_dates.ge(start) & calendar_dates.lt(end)
+        rows = df.loc[covered, ["Store", "Sales"]].assign(
+            CalendarDate=calendar_dates.loc[covered]
+        )
+        totals = rows.groupby("Store").agg(
+            Sales=("Sales", "sum"),
+            DaysRecorded=("CalendarDate", "nunique"),
+        )
+        return totals["Sales"].where(
+            totals["DaysRecorded"].eq(STORE_TREND_WINDOW_DAYS)
+        )
+
+    previous = covered_sales(previous_start, recent_start)
+    recent = covered_sales(recent_start, end_date + pd.Timedelta(days=1))
+    # Both windows cover 30 days, so the daily averages and totals change by the same percentage.
+    change = 100 * (recent - previous) / previous.where(previous > 0)
+    change = change.where(np.isfinite(change))
+    trend = np.select(
+        [
+            change.ge(STORE_TREND_THRESHOLD_PCT),
+            change.le(-STORE_TREND_THRESHOLD_PCT),
+            change.notna(),
+        ],
+        ["Growing", "Declining", "Stable"],
+        default=None,
+    )
+    return pd.DataFrame({
+        "RecentSalesChangePct": change.round(2),
+        "RecentSalesTrend": trend,
+    }, index=change.index)
+
+
 def analyze_store_performance(df):
 
     stores = df.groupby("Store").agg(
@@ -281,6 +334,7 @@ def analyze_store_performance(df):
         stores["GrossProfit"] / stores["ActiveDays"]
     )
 
+    stores = stores.join(analyze_store_sales_trends(df), on="Store")
     return stores.sort_values(
         "AverageDailyProfit", ascending=False
     ).reset_index(drop=True)
@@ -359,39 +413,52 @@ def detect_high_return_products(return_analysis):
 
 
 
-def analyze_daily_performance(df):
+ANOMALY_HISTORY = "42D"
+MIN_COMPARABLE_DAYS = 4
+MIN_ANOMALY_DEVIATION_PCT = 40
+# Convert median absolute deviation to a robust estimate of standard deviation.
+MAD_SCALE = 1.4826
+ANOMALY_VARIATION_MULTIPLIER = 4
 
-    daily = df.groupby("Date").agg(
+
+def analyze_daily_performance(df, *, by_store=False):
+    scope = ["Store"] if by_store else []
+    dates = df["Date"].dt.normalize()
+    daily = df.assign(Date=dates).groupby([*scope, "Date"]).agg(
         NetSales=("Sales", "sum"),
         GrossProfit=("GrossProfit", "sum")
     ).reset_index().sort_values("Date")
 
     daily["DayOfWeek"] = daily["Date"].dt.day_name()
 
-    daily["ExpectedSales"] = (
-        daily.groupby("DayOfWeek")["NetSales"]
-        .transform(
-            lambda x: x.shift(1).expanding(
-                min_periods=4
-            ).mean()
-        )
-    )
+    baseline_groups = [*scope, "DayOfWeek"]
+    prior_sales = daily.groupby(baseline_groups).rolling(
+        ANOMALY_HISTORY, on="Date", closed="left", min_periods=MIN_COMPARABLE_DAYS
+    )["NetSales"]
+    expected = prior_sales.median().rename("ExpectedSales")
+    variation = prior_sales.apply(
+        lambda sales: np.median(np.abs(sales - np.median(sales))),
+        raw=True,
+    ).rename("MedianAbsoluteDeviation")
+    baseline = pd.concat([expected, variation], axis=1).reset_index()
+    daily = daily.merge(baseline, on=[*baseline_groups, "Date"], validate="one_to_one")
 
+    positive_expected = daily["ExpectedSales"].where(daily["ExpectedSales"] > 0)
     daily["SalesDeviation"] = (
-        (daily["NetSales"] - daily["ExpectedSales"])
-        / daily["ExpectedSales"].where(
-            daily["ExpectedSales"] > 0
-        ) * 100
+        100 * (daily["NetSales"] - daily["ExpectedSales"]) / positive_expected
     )
-
-    return daily.reset_index(drop=True)
+    daily["SalesDeviationThreshold"] = (
+        100 * ANOMALY_VARIATION_MULTIPLIER * MAD_SCALE
+        * daily.pop("MedianAbsoluteDeviation") / positive_expected
+    ).clip(lower=MIN_ANOMALY_DEVIATION_PCT)
+    return daily
 
 
 
 def detect_sales_anomalies(daily):
 
     anomalies = daily[
-        daily["SalesDeviation"].abs() >= 40
+        daily["SalesDeviation"].abs() >= daily["SalesDeviationThreshold"]
     ].copy()
 
     anomalies["AnomalyType"] = np.where(

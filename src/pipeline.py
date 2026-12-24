@@ -60,6 +60,9 @@ def run_business_analysis(file_path):
     sales_anomalies = detect_sales_anomalies(
         daily_performance
     )
+    store_sales_anomalies = detect_sales_anomalies(
+        analyze_daily_performance(data, by_store=True)
+    )
 
     # 5. Combine analysis results
     analysis_results = {
@@ -74,7 +77,8 @@ def run_business_analysis(file_path):
         "return_analysis": return_analysis,
         "high_return_products": high_return_products,
         "daily_performance": daily_performance,
-        "sales_anomalies": sales_anomalies
+        "sales_anomalies": sales_anomalies,
+        "store_sales_anomalies": store_sales_anomalies
     }
 
     # 6. Generate recommendations
