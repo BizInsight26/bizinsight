@@ -60,6 +60,7 @@ Frontend regression testing focused on analytical presentation, financial calcul
 | `financialInsights.test.ts` | Financial insights calculations |
 | `recommendationSupportingData.test.ts` | Recommendation supporting data |
 | `salesAnomalies.test.ts` | Sales anomaly data handling |
+| `backendAvailability.test.ts` | Backend availability feedback |
 
 The frontend tests were executed using the following command:
 
@@ -69,8 +70,8 @@ npm test
 
 | Metric | Result |
 |---|---:|
-| Total tests executed | 12 |
-| Passed | 12 |
+| Total tests executed | 17 |
+| Passed | 17 |
 | Failed | 0 |
 | Pass rate | 100% |
 | Final status | Passed |
@@ -80,10 +81,10 @@ npm test
 | Component | Executed | Passed | Failed | Pass rate |
 |---|---:|---:|---:|---:|
 | Backend | 35 | 35 | 0 | 100% |
-| Frontend | 12 | 12 | 0 | 100% |
-| **Total** | **47** | **47** | **0** | **100%** |
+| Frontend | 17 | 17 | 0 | 100% |
+| **Total** | **52** | **52** | **0** | **100%** |
 
-The combined automated regression testing achieved a 100% pass rate across the 47 executed test cases.
+The combined automated regression testing achieved a 100% pass rate across the 52 executed test cases.
 
 This result demonstrates successful execution of the implemented regression test suite. It does not imply complete code coverage, absence of undiscovered defects, or perfect machine learning prediction accuracy.
 
@@ -125,13 +126,27 @@ The successful production build confirmed that the frontend could be compiled in
 
 ## 7. End-to-End Workflow Verification
 
-The end-to-end workflow was reviewed to assess the interaction between the frontend and backend components.
+| Verification | Result |
+|---|---|
+| Backend startup and API | Passed |
+| Frontend-backend connectivity | Passed |
+| Dashboard totals | Passed |
+| Financial analysis | Passed after correction |
+| Sales forecasting | Passed |
+| Anomalies and recommendations | Passed |
+| Invalid input and error handling | Passed |
+| Backend availability feedback | Passed after correction |
+| XLSX processing | Passed at API level |
+| Insufficient-history forecasting | Passed at API level |
 
-The verification considered the presentation of business analytics, financial insights, forecasting results, anomaly detection results, and business recommendations.
+Two defects were identified and corrected:
+- Misleading financial growth comparisons for incomplete periods.
+- Missing visible backend availability warning.
 
-The workflow was reviewed with limitations. A comprehensive automated end-to-end test suite covering every application workflow and exceptional scenario was not executed.
+Both corrections passed targeted verification.
+The final frontend regression suite passed 17/17 tests.
 
-**Final status:** Reviewed with limitations.
+**Final status:** Passed within the evaluated scope.
 
 ## 8. User Interface Verification
 
@@ -150,17 +165,46 @@ Frontend improvements were implemented and included in the final regression test
 
 Comprehensive cross-browser, accessibility, and device compatibility testing was not performed as part of the final verification.
 
-**Final status:** Reviewed with limitations.
+**Final status:** Passed within the manually evaluated scope.
 
 ## 9. Clean Installation Verification
 
-The repository documentation, dependency configuration files, and frontend environment configuration template were reviewed or checked for availability.
+Both repositories were freshly cloned into a separate temporary
+directory on macOS.
 
-Both repositories contain README documentation and dependency installation files.
+| Verification | Result |
+|---|---|
+| Fresh repository clones | Passed |
+| Python 3.14.5 virtual environment | Passed |
+| Backend dependency installation | Passed |
+| pip check | No broken requirements |
+| npm ci | Passed |
+| Backend startup | Passed |
+| Backend health endpoint | Healthy |
+| Frontend startup | Passed |
+| Frontend-backend connectivity | Passed |
+| Dataset validation and analysis | Passed |
 
-A complete installation in a separate, isolated environment was not performed during the final verification cycle. Therefore, independent reproducibility of the complete installation process was not fully established.
+### Functional evidence
 
-**Final status:** Partially verified.
+- Dataset: seasonal_anomalies_sales.csv
+- File size: 3.45 MB
+- Records: 19,669
+- Stores: 3
+- Reporting period: January 1 - December 31, 2025
+- Recommendations generated: 5
+
+### Dependency security audit
+
+The npm audit identified one high-severity vulnerable dependency,
+SheetJS (xlsx), associated with GHSA-4r6h-8v6p-xvw6 and
+GHSA-5pgg-2g8v-p4x9.
+
+No automatic npm audit fix was available.
+Remediation is required before public production deployment.
+
+**Installation status:** Passed.
+**Security audit:** Unresolved finding.
 
 ## 10. Repository Verification
 
@@ -181,6 +225,7 @@ The backend and frontend repositories were reviewed to confirm that the final im
 | Backend | `324ea06` | Backend verification snapshot |
 | Frontend | `7e9c2a8` | Dashboard and financial insights improvements with regression tests |
 | Frontend | `fa41526` | Frontend README and installation instructions |
+| Frontend | `a385d5fc5da8fd4a55b2422dffe2fd4090747689` | Final integration fixes |
 
 The commit identifiers represent the repository state before the addition of this consolidated final test log.
 
@@ -191,12 +236,12 @@ The commit identifiers represent the repository state before the addition of thi
 | ID | Verification activity | Result | Status |
 |---|---|---|---|
 | V01 | Backend regression testing | 35/35 tests passed | Passed |
-| V02 | Frontend regression testing | 12/12 tests passed | Passed |
+| V02 | Frontend regression testing | 17/17 tests passed | Passed |
 | V03 | TypeScript verification | Successful | Passed |
 | V04 | Production build | Successful | Passed |
-| V05 | End-to-end workflow | Manual review with limitations | Reviewed with limitations |
-| V06 | Final user interface | Manual review with limitations | Reviewed with limitations |
-| V07 | Clean installation | Documentation and configuration checks | Partially verified |
+| V05 | End-to-end workflow | Representative browser and API verification | Passed |
+| V06 | Final user interface | Manual functional verification | Passed |
+| V07 | Clean installation | Fresh installation and dataset analysis | Passed |
 | V08 | Repository verification | Both repositories synchronized | Passed |
 | V09 | Final test log consolidation | Verification results documented | Completed |
 
@@ -208,7 +253,9 @@ The following limitations should be considered when interpreting the final verif
 - Comprehensive automated end-to-end testing was not performed.
 - Full cross-browser and device compatibility testing was not performed.
 - Comprehensive accessibility testing was not performed.
-- A complete isolated clean installation was not executed.
+- XLSX processing was verified at API level only.
+- Backend availability is checked at startup and on retry.
+- SheetJS security advisories remain unresolved.
 - Production-scale performance and load testing were outside the scope of this verification phase.
 
 Machine learning model performance is evaluated separately through the experimental methodology, baseline comparisons, and evaluation metrics presented in the main project documentation.
@@ -229,13 +276,13 @@ These resources, together with this consolidated test log, provide supporting ev
 
 The final verification phase demonstrated successful execution of the implemented automated regression tests for both the backend and frontend components of BizInsight.
 
-A total of 47 automated regression tests were executed, with all 47 passing successfully. TypeScript verification and production build generation were also completed successfully.
+A total of 52 automated regression tests were executed, with all 52 passing successfully. TypeScript verification and production build generation were also completed successfully.
 
 Both project repositories were synchronized with GitHub and include README documentation and dependency configuration files.
 
-Although limitations remain regarding comprehensive end-to-end testing, independent installation reproducibility, and broader compatibility testing, the completed verification activities provide evidence of the functional readiness of the tested components for academic demonstration and evaluation.
+Although limitations remain regarding comprehensive end-to-end testing, dependency security remediation and broader compatibility testing, the completed verification activities provide evidence of the functional readiness of the tested components for academic demonstration and evaluation.
 
-**Overall verification outcome: Completed with documented limitations.**
+**Overall verification outcome: All nine verification stages completed within the defined scope, with documented limitations.**
 
 ---
 
