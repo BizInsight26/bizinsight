@@ -284,6 +284,42 @@ Although limitations remain regarding comprehensive end-to-end testing, dependen
 
 **Overall verification outcome: All nine verification stages completed within the defined scope, with documented limitations.**
 
+## Controlled AI Experiment Reproducibility
+
+Verification date: 24 December 2026
+
+The controlled AI experiment was independently re-executed
+in an isolated local repository clone using the existing
+Python environment and the original retail dataset.
+
+| Verification | Result |
+|---|---|
+| Notebook inventory | 10 notebooks |
+| Saved code cell executions | 295/295 |
+| Saved execution errors | 0 |
+| Fresh controlled experiment execution | 21/21 cells |
+| Fresh execution errors | 0 |
+| Random Forest MAE | 370.80 |
+| Random Forest RMSE | 512.04 |
+| Rolling Average MAE | 388.59 |
+| Rolling Average RMSE | 531.30 |
+| MAE improvement | 4.58% |
+| RMSE improvement | 3.63% |
+| Recursive experiment verification | PASSED |
+| Numerical reproducibility | PASSED |
+
+The reproduced comparison metrics matched the original
+experimental results to two decimal places, including
+the 7-day, 14-day and 30-day forecasting evaluations.
+
+The remaining nine notebooks were inspected for saved
+execution completeness but were not independently re-executed.
+
+The original project files and experimental results were
+not overwritten during verification.
+
+**Final result: PASSED.**
+
 ---
 
 **BizInsight — Final Test and Verification Log**
